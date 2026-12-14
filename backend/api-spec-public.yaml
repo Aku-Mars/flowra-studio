@@ -1,0 +1,786 @@
+openapi: "3.0.3"
+info:
+  title: Flowra Studio Public API
+  description: Dokumentasi API Publik Flowra Studio untuk integrasi eksternal (n8n, Python SDK, Telegram Bot, dll.) menggunakan otentikasi X-API-Key.
+  version: "2.2.6"
+  contact:
+    name: Flowra Studio Support
+
+servers:
+  - url: /flowra
+    description: Production Server (Proxy)
+  - url: /
+    description: Local Server (Relative)
+
+security:
+  - ApiKeyAuth: []
+
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-Key
+      description: API Key format sk_live_xxxxxxxxxxxx
+
+  schemas:
+    Task:
+      type: object
+      properties:
+        id: { type: integer }
+        source_path: { type: string }
+        rendered_path: { type: string, nullable: true }
+        status: { type: string, enum: [pending, queued, uploading, rendering, rendered, completed, failed] }
+        progress: { type: integer }
+        channel_id: { type: integer, nullable: true }
+        mode: { type: string, enum: [direct, render] }
+        metadata_title: { type: string, nullable: true }
+        metadata_description: { type: string, nullable: true }
+        metadata_tags: { type: string, nullable: true }
+        category_id: { type: string, nullable: true }
+        privacy: { type: string, enum: [public, unlisted, private] }
+        youtube_video_id: { type: string, nullable: true }
+        error: { type: string, nullable: true }
+        created_at: { type: integer }
+        updated_at: { type: integer }
+
+    Channel:
+      type: object
+      properties:
+        id: { type: integer }
+        channel_id: { type: string }
+        title: { type: string }
+        thumbnail: { type: string, nullable: true }
+
+    Template:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        title: { type: string }
+        description: { type: string }
+        tags: { type: string }
+        category_id: { type: string }
+        custom1: { type: string }
+        custom2: { type: string }
+        created_at: { type: integer }
+
+    ScheduleRequest:
+      type: object
+      required: [batch_id, startDate, uploadTime, intervalType, intervalValue]
+      properties:
+        batch_id: { type: string }
+        startDate: { type: string, format: date }
+        uploadTime: { type: string, example: "09:00" }
+        intervalType: { type: string }
+        intervalValue: { type: integer }
+        slots:
+          type: array
+          items: { type: string, example: "09:00" }
+        skipWeekend: { type: boolean }
+        skipDates:
+          type: array
+          items: { type: string, format: date }
+
+    ApiKey:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        key_prefix: { type: string }
+        scopes: { type: string }
+        last_used: { type: integer, nullable: true }
+        created_at: { type: integer }
+
+    Webhook:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        url: { type: string }
+        events: { type: string }
+        is_active: { type: integer }
+        created_at: { type: integer }
+
+paths:
+  /api/health:
+    get:
+      summary: Health check server
+      security: []
+      responses:
+        "200":
+          description: Server online
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok: { type: boolean }
+                  time: { type: string }
+
+  /api/tasks:
+    get:
+      summary: Mendapatkan daftar tugas (Tasks)
+      parameters:
+        - in: query
+          name: status
+          schema: { type: string }
+          description: Filter status (pending, queued, dll.)
+        - in: query
+          name: batch_id
+          schema: { type: string }
+          description: Filter berdasarkan Batch ID
+      responses:
+        "200":
+          description: Daftar tugas
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Task"
+
+  /api/studio/lyrics/search:
+    post:
+      summary: Search synchronized lyrics through LRCLIB
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [title]
+              properties:
+                title: { type: string, maxLength: 160 }
+                artist: { type: string, maxLength: 120 }
+      responses:
+        "200": { description: Matching track and timestamped lyric lines }
+
+  /api/studio/lyrics/render:
+    post:
+      summary: Start an asynchronous Lyrics Video render
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [custom_lyrics_query]
+              properties:
+                audio: { type: string, format: binary, description: MP3 or M4A audio }
+                audio_library_path: { type: string, description: Owned Audio Library path, alternative to audio }
+                custom_lyrics_query: { type: string }
+                mode: { type: string, enum: [short, long, preview, all], default: long }
+                channel_id: { type: integer, nullable: true }
+                privacy: { type: string, enum: [public, unlisted, private], default: public }
+                offset: { type: number, minimum: -1, maximum: 1, default: 0 }
+                scheduled_timestamp: { type: integer, description: Unix seconds, optional }
+      responses:
+        "202": { description: Render accepted; response includes jobId }
+
+  /api/studio/lyrics/jobs:
+    get:
+      summary: List the caller's recent Lyrics Video render jobs
+      parameters:
+        - in: query
+          name: limit
+          schema: { type: integer, minimum: 1, maximum: 50, default: 12 }
+      responses:
+        "200": { description: Render jobs with status, duration, output size, and task IDs }
+
+  /api/studio/lyrics/jobs/{id}:
+    get:
+      summary: Get an owned Lyrics Video render job
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200": { description: Render job status and output paths }
+
+  /api/studio/lyrics/jobs/{id}/retry:
+    post:
+      summary: Retry a failed Lyrics Video render when its source audio remains available
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "202": { description: Retry accepted; response includes a new jobId }
+
+  /api/studio/lyrics/jobs/{id}/cancel:
+    post:
+      summary: Cancel an active Lyrics Video render
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200": { description: Render cancellation accepted }
+
+  /api/billing/me:
+    get:
+      summary: Get current plan, usage, billing cycle, and pending invoice
+      responses:
+        "200": { description: Billing state for the authenticated user }
+
+  /api/billing/check/{feature}:
+    get:
+      summary: Check plan entitlement before a metered feature is used
+      parameters:
+        - in: path
+          name: feature
+          required: true
+          schema: { type: string, enum: [uploads, ai_generates, tiktok_imports, lyrics_videos] }
+      responses:
+        "200": { description: Allowed state, current usage, and plan limit }
+
+  /api/settings/operations:
+    get:
+      summary: Get operational metrics for monitoring
+      description: Administrator access required. Returns disk capacity, active and failed Lyrics Video jobs, and queue depth.
+      responses:
+        "200": { description: Operational metrics snapshot }
+
+  /api/tasks/import-url:
+    post:
+      summary: Mengimpor video dari URL luar
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [url]
+              properties:
+                url: { type: string }
+                channel_id: { type: integer, nullable: true }
+                mode: { type: string, enum: [direct, render], default: direct }
+                metadata:
+                  type: object
+                  properties:
+                    title: { type: string }
+                    description: { type: string }
+                    tags: { type: string }
+                privacy: { type: string, enum: [public, unlisted, private], default: public }
+      responses:
+        "200":
+          description: Tugas berhasil dibuat
+
+  /api/tasks/{id}/start:
+    post:
+      summary: Mulai memproses tugas antrean
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Pemrosesan dimulai
+
+  /api/tasks/stats/summary:
+    get:
+      summary: Statistik tugas
+      responses:
+        "200":
+          description: Ringkasan statistik antrean
+
+  /api/templates:
+    get:
+      summary: Mendapatkan daftar semua template metadata
+      responses:
+        "200":
+          description: Daftar template
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Template"
+    post:
+      summary: Membuat template baru
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name]
+              properties:
+                name: { type: string }
+                title: { type: string }
+                description: { type: string }
+                tags: { type: string }
+                category_id: { type: string, default: "22" }
+      responses:
+        "200":
+          description: Template berhasil dibuat
+
+  /api/templates/{id}:
+    put:
+      summary: Memperbarui template
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name]
+              properties:
+                name: { type: string }
+                title: { type: string }
+                description: { type: string }
+                tags: { type: string }
+                category_id: { type: string }
+      responses:
+        "200":
+          description: Template diperbarui
+    delete:
+      summary: Menghapus template
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Template dihapus
+
+  /api/metadata/template/{taskId}:
+    post:
+      summary: Terapkan template ke tugas tunggal
+      parameters:
+        - in: path
+          name: taskId
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [templateId]
+              properties:
+                templateId: { type: integer }
+                nomorStart: { type: integer, default: 1 }
+      responses:
+        "200":
+          description: Template berhasil diterapkan
+
+  /api/metadata/template/batch/{batchId}:
+    post:
+      summary: Terapkan template ke seluruh tugas dalam batch (massal)
+      parameters:
+        - in: path
+          name: batchId
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [templateId]
+              properties:
+                templateId: { type: integer }
+                nomorStart: { type: integer, default: 1 }
+      responses:
+        "200":
+          description: Template berhasil diterapkan massal
+
+  /api/metadata/generate-template:
+    post:
+      summary: Otomatis buat template menggunakan AI (Gemini)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [niche]
+              properties:
+                niche: { type: string, description: "Niche/topik template, misal 'Gaming'" }
+      responses:
+        "200":
+          description: Template berhasil digenerate oleh AI
+
+  /api/shorts/create:
+    post:
+      summary: Konversi video TikTok ke YouTube Shorts
+      description: Download video TikTok tanpa watermark, sesuaikan metadata, banner, jadwal, dan opsi komentar otomatis per-video.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [url]
+              properties:
+                url: { type: string, description: "URL video TikTok yang valid" }
+                channel_id: { type: integer, description: "ID Channel YouTube target upload" }
+                privacy: { type: string, enum: [public, unlisted, private], default: "public", description: "Status privasi video YouTube" }
+                metadata_title: { type: string, description: "Judul kustom video Shorts (opsional)" }
+                metadata_description: { type: string, description: "Deskripsi video Shorts (opsional)" }
+                metadata_tags: { type: string, description: "Tagar/keywords dipisah koma (opsional)" }
+                category_id: { type: string, default: "24", description: "ID Kategori YouTube (20 Gaming, 10 Music, 24 Entertainment)" }
+                scheduled_at: { type: integer, description: "Unix timestamp (detik) untuk menjadwalkan publikasi" }
+                footer_preset_index: { type: string, default: "none", description: "Indeks preset footer deskripsi ('none', '0', '1', dsb.)" }
+                custom_comment_text: { type: string, description: "Teks komentar pertama otomatis setelah upload selesai (Per-Video / Task-Level, maks 500 karakter)" }
+                auto_comment_enabled: { type: boolean, description: "Aktifkan/nonaktifkan komentar otomatis khusus untuk video ini" }
+                comment_preset_index: { type: string, description: "Indeks preset komentar tersimpan akun ('none', 'custom', '0', '1', dsb.)" }
+                hook_mode: { type: string, enum: [none, auto, manual], default: "none", description: "Mode hook awal video" }
+                hook_text: { type: string, description: "Teks naskah hook jika hook_mode=manual" }
+                language: { type: string, default: "id", description: "Bahasa audio/hook TTS (id, en, dsb.)" }
+                overlay_pos: { type: string, enum: [header, footer, none], description: "Posisi banner overlay visual" }
+                overlay_type: { type: string, enum: [text, image], description: "Tipe overlay (teks atau gambar)" }
+                overlay_text: { type: string, description: "Teks banner jika overlay_type=text" }
+                overlay_img: { type: string, description: "Nama file banner jika overlay_type=image (misal 'Subscribe.png')" }
+                overlay_anim: { type: string, enum: [fade_in, none], default: "fade_in" }
+                video_type: { type: string, enum: [short, long], default: "short" }
+                allow_duplicate: { type: boolean, default: false, description: "Lewati pemeriksaan duplikasi video" }
+      responses:
+        "200":
+          description: Proses konversi Shorts dimulai
+
+  /api/channels:
+    get:
+      summary: Mendapatkan daftar channel YouTube
+      responses:
+        "200":
+          description: Daftar channel
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Channel"
+
+  /api/assets/audio:
+    get:
+      summary: Mendapatkan daftar file audio/pustaka lagu
+      responses:
+        "200":
+          description: Daftar file audio
+
+  /api/channels/oauth/start:
+    get:
+      summary: Memulai OAuth YouTube
+      responses:
+        "200": { description: URL otorisasi Google }
+
+  /api/channels/oauth/callback:
+    get:
+      summary: Callback OAuth YouTube
+      description: Redirect URI Google yang mengembalikan hasil dalam HTML.
+      parameters:
+        - in: query
+          name: code
+          schema: { type: string }
+        - in: query
+          name: state
+          schema: { type: string }
+      responses:
+        "200": { description: OAuth selesai }
+
+  /api/channels/{id}/youtube/videos:
+    get:
+      summary: Membaca video upload channel YouTube
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        "200": { description: Daftar video upload dan nextPageToken }
+
+  /api/channels/{id}/youtube/comments:
+    get:
+      summary: Membaca comment threads channel YouTube
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        "200": { description: Daftar comment threads dan nextPageToken }
+
+  /api/assets/{type}/bulk-delete:
+    post:
+      summary: Menghapus beberapa aset
+      parameters:
+        - in: path
+          name: type
+          required: true
+          schema: { type: string, enum: [videos, rendered, intros, outros, watermarks, shorts, audio] }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [names]
+              properties:
+                names: { type: array, minItems: 1, items: { type: string } }
+      responses:
+        "200": { description: Jumlah aset yang dihapus }
+
+  /api/schedule/preview:
+    post:
+      summary: Pratinjau jadwal batch
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ScheduleRequest" }
+      responses:
+        "200": { description: Objek dengan field schedule }
+
+  /api/schedule/apply:
+    post:
+      summary: Terapkan jadwal batch
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ScheduleRequest" }
+      responses:
+        "200": { description: Hasil penerapan dan field schedule }
+
+  /api/schedule/manual/{taskId}:
+    post:
+      summary: Atur jadwal publikasi manual per tugas
+      parameters:
+        - in: path
+          name: taskId
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [scheduledAt]
+              properties:
+                scheduledAt: { type: integer, description: "Timestamp Unix masa depan" }
+      responses:
+        "200": { description: Jadwal manual berhasil diatur }
+
+  /api/tasks/{id}/retry:
+    post:
+      summary: Ulangi tugas yang gagal
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        "200": { description: Tugas diantrekan ulang }
+
+  /api/tasks/{id}:
+    put:
+      summary: Perbarui metadata atau opsi render task tertentu
+      description: Memperbarui judul, deskripsi, tag, channel, jadwal, atau opsi render (termasuk auto-comment per-video).
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                custom_comment_text: { type: string, description: "Teks komentar pertama otomatis setelah upload (khusus video ini, maks 500 karakter)" }
+                auto_comment_enabled: { type: boolean, description: "Aktifkan/nonaktifkan komentar otomatis khusus untuk video ini" }
+                comment_preset_index: { type: string, description: "Indeks preset komentar tersimpan akun ('none', 'custom', '0', '1', dsb.)" }
+                metadata_title: { type: string }
+                metadata_description: { type: string }
+                metadata_tags: { type: string }
+                category_id: { type: string }
+                privacy: { type: string, enum: [public, unlisted, private] }
+                channel_id: { type: integer }
+                scheduled_at: { type: integer }
+                render_options:
+                  type: object
+                  description: "Opsi render internal task, termasuk custom_comment_text, auto_comment_enabled, comment_preset_index"
+      responses:
+        "200": { description: Task berhasil diperbarui }
+    delete:
+      summary: Hapus tugas dan file render
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        "200": { description: Tugas berhasil dihapus }
+
+  /api/studio/backgrounds/generate:
+    post:
+      summary: Generate background visual tematik via AI Gemini Brush
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [prompt]
+              properties:
+                prompt: { type: string, description: "Deskripsi visual gambar latar" }
+                aspectRatio: { type: string, enum: ["16:9", "9:16"], default: "16:9" }
+      responses:
+        "200": { description: URL dan path gambar background AI }
+
+  /api/studio/audio-library:
+    get:
+      summary: Daftar file audio milik user di library
+      responses:
+        "200": { description: Daftar file audio siap render }
+
+  /api/studio/backgrounds:
+    get:
+      summary: Daftar gambar background di library
+      responses:
+        "200": { description: Daftar background }
+
+  /api/optimizer/inspect:
+    post:
+      summary: Inspeksi kontainer video, atom, dan codec
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [filePath]
+              properties:
+                filePath: { type: string }
+      responses:
+        "200": { description: Metadata teknis video }
+
+  /api/optimizer/process:
+    post:
+      summary: Eksekusi optimasi video (BT.709, moov faststart, GOP)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [filePath]
+              properties:
+                filePath: { type: string }
+                preset: { type: string, default: "youtube_bypass" }
+      responses:
+        "200": { description: Job optimasi dimulai }
+
+  /api/optimizer/status/{jobId}:
+    get:
+      summary: Status progres optimasi video
+      parameters:
+        - in: path
+          name: jobId
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: Status progres dan link output }
+
+  /api/webhooks:
+    get:
+      summary: Daftar webhooks terdaftar
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Webhook" }
+    post:
+      summary: Daftarkan webhook baru
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, url, events]
+              properties:
+                name: { type: string }
+                url: { type: string }
+                events: { type: array, items: { type: string } }
+                secret: { type: string }
+      responses:
+        "200": { description: Webhook berhasil dibuat }
+
+  /api/webhooks/{id}:
+    delete:
+      summary: Hapus webhook
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        "200": { description: Webhook dihapus }
+
+  /api/webhooks/{id}/test:
+    post:
+      summary: Kirim test event webhook
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        "200": { description: Uji coba pengiriman berhasil }
+
+  /api/apikeys:
+    get:
+      summary: Daftar API Keys milik user
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/ApiKey" }
+    post:
+      summary: Buat API Key baru
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name]
+              properties:
+                name: { type: string }
+                scopes: { type: string, default: "all" }
+      responses:
+        "200": { description: API Key baru dibuat }
+
+  /api/apikeys/{id}:
+    delete:
+      summary: Revoke API Key
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        "200": { description: API Key berhasil dicabut }
+

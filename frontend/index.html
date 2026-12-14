@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0F1115">
+  <title>Flowra Studio | YouTube Video Publishing Automation</title>
+  <meta name="description" content="Automate YouTube video publishing with Flowra Studio: video uploads, Lyrics Video, AI metadata, scheduling, asset management, and creator workflows.">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <link rel="canonical" href="https://app.example.com/">
+  <link rel="alternate" hreflang="id" href="https://app.example.com/">
+  <link rel="alternate" hreflang="en" href="https://app.example.com/">
+  <link rel="alternate" hreflang="x-default" href="https://app.example.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Flowra Studio">
+  <meta property="og:title" content="Flowra Studio | YouTube Video Publishing Automation">
+  <meta property="og:description" content="Automate video uploads, Lyrics Video, AI metadata, and publishing schedules for YouTube creators.">
+  <meta property="og:url" content="https://app.example.com/">
+  <meta property="og:image" content="https://app.example.com/brand/flowra-og.png">
+  <meta property="og:image:secure_url" content="https://app.example.com/brand/flowra-og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Flowra Studio — The Autonomous Creator Engine">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Flowra Studio | YouTube Video Publishing Automation">
+  <meta name="twitter:description" content="Automate video uploads, Lyrics Video, AI metadata, and publishing schedules for YouTube creators.">
+  <meta name="twitter:image" content="https://app.example.com/brand/flowra-og.png">
+  <meta name="twitter:image:alt" content="Flowra Studio">
+  <link rel="image_src" href="https://app.example.com/brand/flowra-og.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Flowra Studio","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://app.example.com/","description":"Video publishing automation for YouTube creators, including Lyrics Video, AI metadata, scheduling, and asset management.","inLanguage":["id","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"IDR"}}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M6 3.5C4.9 3.5 4 4.4 4 5.5V18.5C4 19.6 4.9 20.5 6 20.5C6.5 20.5 7 20.3 7.4 20L19.2 13C20 12.5 20 11.5 19.2 11L7.4 4C7 3.7 6.5 3.5 6 3.5ZM6 6.5L15.4 12L6 17.5V6.5Z' fill='url(%23g)' fill-rule='evenodd' clip-rule='evenodd'/><defs><linearGradient id='g' x1='4' y1='3.5' x2='20' y2='20.5' gradientUnits='userSpaceOnUse'><stop stop-color='%233B82F6'/><stop offset='1' stop-color='%2360A5FA'/></linearGradient></defs></svg>">
+  <style>
+    :root {
+      --bg: #0F1115;
+      --bg-soft: #14181F;
+      --bg-card: #181C23;
+      --bg-hover: #1F2530;
+      --text: #FFFFFF;
+      --text-muted: #94A3B8;
+      --text-dim: #64748B;
+      --accent: #3B82F6;
+      --accent-hover: #60A5FA;
+      --accent-soft: rgba(59, 130, 246, 0.12);
+      --accent-border: rgba(59, 130, 246, 0.25);
+      --green: #22C55E;
+      --orange: #F59E0B;
+      --purple: #8B5CF6;
+      --border: #2B313C;
+      --border-light: #374151;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --font: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-title: 'Outfit', sans-serif;
+      --max-w: 1180px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection { background: var(--accent-soft); color: var(--accent-hover); }
+
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 5px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--border-light); }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+
+    /* ===== Navbar ===== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 17, 21, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      /* needed so the mobile dropdown (.nav-links.open) can use position:absolute top:100% */
+      isolation: isolate;
+    }
+
+    .navbar-inner {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      height: 64px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-title);
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      color: var(--text);
+      justify-self: start;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-mark svg { width: 26px; height: 26px; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      grid-column: 2;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      justify-self: end;
+    }
+
+    .btn-lang {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 7px 14px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      letter-spacing: 0.4px;
+      transition: all 0.2s;
+      height: 34px;
+    }
+
+    .btn-lang:hover { color: var(--text); border-color: var(--border-light); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 14px;
+      border-radius: 100px;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      height: 34px;
+      padding: 0 18px;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.03);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-ghost:hover { background: var(--bg-hover); border-color: var(--border-light); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.25);
+    }
+
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); box-shadow: 0 6px 18px rgba(59, 130, 246, 0.35); }
+
+    .btn-lg { height: auto; padding: 13px 26px; font-size: 15px; }
+
+    /* ===== Hero ===== */
+    .hero {
+      position: relative;
+      padding: 100px 0 80px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -200px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.10) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-inner {
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-hover);
+      padding: 7px 16px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 28px;
+      letter-spacing: 0.3px;
+    }
+
+    .hero-badge .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-hover);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    }
+
+    .hero h1 {
+      font-family: var(--font-title);
+      font-size: 56px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -2px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 .accent-text {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p.lead {
+      color: var(--text-muted);
+      font-size: 18px;
+      line-height: 1.65;
+      max-width: 620px;
+      margin: 0 auto 36px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 28px;
+      justify-content: center;
+      flex-wrap: wrap;
+      color: var(--text-dim);
+      font-size: 13px;
+    }
+
+    .hero-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .hero-meta-item svg { width: 15px; height: 15px; color: var(--accent); }
+
+    /* ===== Section ===== */
+    .section { padding: 80px 0; }
+
+    .section-head {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 56px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      color: var(--accent-hover);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-family: var(--font-title);
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    /* ===== Features grid ===== */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      transition: transform 0.2s, border-color 0.2s, background 0.2s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-light);
+      background: var(--bg-hover);
+    }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .feature-icon svg { width: 22px; height: 22px; }
+
+    .feature-icon.blue   { background: rgba(59, 130, 246, 0.12); color: var(--accent-hover); }
+    .feature-icon.green  { background: rgba(34, 197, 94, 0.12);  color: #4ADE80; }
+    .feature-icon.orange { background: rgba(245, 158, 11, 0.12); color: #FBBF24; }
+    .feature-icon.purple { background: rgba(139, 92, 246, 0.12); color: #A78BFA; }
+    .feature-icon.teal   { background: rgba(20, 184, 166, 0.12); color: #2DD4BF; }
+    .feature-icon.pink   { background: rgba(236, 72, 153, 0.12); color: #F472B6; }
+    .feature-icon.cyan   { background: rgba(6, 182, 212, 0.12);  color: #22D3EE; }
+    .feature-icon.violet { background: rgba(139, 92, 246, 0.15); color: #C084FC; }
+
+
+    .feature-card h3 {
+      font-family: var(--font-title);
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: -0.2px;
+    }
+
+    .feature-card p {
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* ===== How it works ===== */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      counter-reset: step;
+    }
+
+    .step-card {
+      position: relative;
+      padding: 28px 22px 26px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-family: var(--font-title);
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .step-card h4 {
+      font-family: var(--font-title);
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .step-card p {
+      color: var(--text-muted);
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+
+    /* ===== Pricing ===== */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .pricing-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .pricing-card:hover { transform: translateY(-4px); border-color: var(--border-light); }
+
+    .pricing-card.popular {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent), 0 20px 40px rgba(59, 130, 246, 0.12);
+    }
+
+    .pricing-card.popular::after {
+      content: attr(data-pop);
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: #FFFFFF;
+      padding: 4px 14px;
+      border-radius: 100px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      white-space: nowrap;
+    }
+
+    .pricing-name {
+      font-family: var(--font-title);
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .pricing-desc {
+      color: var(--text-dim);
+      font-size: 12px;
+      margin-bottom: 18px;
+      min-height: 30px;
+    }
+
+    .pricing-price {
+      font-family: var(--font-title);
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 4px;
+    }
+
+    .pricing-price span {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .pricing-features {
+      list-style: none;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.95;
+      margin: 22px 0 26px;
+      flex: 1;
+    }
+
+    .pricing-features li {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 4px 0;
+    }
+
+    .pricing-features li svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      color: var(--green);
+    }
+
+    .pricing-features li.off {
+      color: var(--text-dim);
+      text-decoration: line-through;
+    }
+
+    .pricing-features li.off svg { color: var(--text-dim); }
+
+    .pricing-cta {
+      width: 100%;
+      text-align: center;
+      padding: 11px;
+      border-radius: 100px;
+      font-weight: 700;
+      font-size: 13.5px;
+      transition: all 0.2s;
+    }
+
+    .pricing-cta.primary { background: var(--accent); color: #FFFFFF; }
+    .pricing-cta.primary:hover { background: var(--accent-hover); }
+    .pricing-cta.ghost { background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border); color: var(--text); }
+    .pricing-cta.ghost:hover { background: var(--bg-hover); border-color: var(--border-light); }
+    .pricing-cta.accent-green { background: var(--green); color: #04140A; }
+    .pricing-cta.accent-green:hover { opacity: 0.9; }
+    .pricing-cta.accent-orange { background: var(--orange); color: #1A1304; }
+    .pricing-cta.accent-orange:hover { opacity: 0.9; }
+
+    /* ===== FAQ ===== */
+    .faq-list {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .faq-q {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-family: var(--font-title);
+      font-size: 15.5px;
+      font-weight: 600;
+      text-align: left;
+      padding: 18px 22px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      transition: background 0.2s;
+    }
+
+    .faq-q:hover { background: var(--bg-hover); }
+
+    .faq-q .chev {
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+      color: var(--text-muted);
+      transition: transform 0.25s;
+    }
+
+    .faq-item.open .faq-q .chev { transform: rotate(180deg); }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+
+    .faq-a-inner {
+      padding: 0 22px 20px;
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    /* ===== CTA banner ===== */
+    .cta-banner {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.10) 0%, rgba(96, 165, 250, 0.06) 100%);
+      border: 1px solid var(--accent-border);
+      border-radius: 24px;
+      padding: 56px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-banner h2 {
+      font-family: var(--font-title);
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.6px;
+      margin-bottom: 14px;
+    }
+
+    .cta-banner p {
+      color: var(--text-muted);
+      font-size: 16px;
+      max-width: 520px;
+      margin: 0 auto 28px;
+    }
+
+    /* ===== Footer ===== */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 48px 0 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr repeat(3, 1fr);
+      gap: 32px;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand p {
+      color: var(--text-muted);
+      font-size: 13.5px;
+      line-height: 1.65;
+      max-width: 280px;
+      margin-top: 14px;
+    }
+
+    .footer-col h5 {
+      font-family: var(--font-title);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 14px;
+      letter-spacing: 0.3px;
+    }
+
+    .footer-col a {
+      display: block;
+      color: var(--text-muted);
+      font-size: 13.5px;
+      padding: 5px 0;
+      transition: color 0.2s;
+    }
+
+    .footer-col a:hover { color: var(--text); }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--text-dim);
+      font-size: 12.5px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-bottom a { color: var(--text-muted); }
+    .footer-bottom a:hover { color: var(--text); }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 980px) {
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .hero h1 { font-size: 44px; }
+      .section-title { font-size: 32px; }
+    }
+
+    @media (max-width: 680px) {
+      html, body { max-width: 100%; overflow-x: hidden; }
+      body { font-size: 13px; }
+      .container { width: 100%; padding: 0 16px; }
+      .navbar-inner {
+        grid-template-columns: auto minmax(0, 1fr);
+        height: auto;
+        min-height: 58px;
+        gap: 10px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+      }
+      .brand { font-size: 18px; }
+      .brand-mark { width: 28px; height: 28px; }
+      .brand-mark svg { width: 24px; height: 24px; }
+      .nav-links { display: none; }
+      .nav-actions {
+        justify-self: end;
+        gap: 7px;
+        max-width: 100%;
+      }
+      .btn-lang {
+        height: 32px;
+        padding: 0 10px;
+        font-size: 11px;
+      }
+      .nav-actions .btn {
+        height: 32px;
+        padding: 0 11px;
+        font-size: 12px;
+      }
+      .nav-actions .btn-primary { display: none; }
+      .hero { padding: 56px 0 42px; }
+      .hero::before { width: 420px; height: 420px; top: -130px; }
+      .hero-badge {
+        max-width: 100%;
+        padding: 6px 12px;
+        font-size: 11px;
+        line-height: 1.35;
+        white-space: normal;
+      }
+      .hero h1 { font-size: clamp(28px, 9vw, 34px); letter-spacing: -1px; line-height: 1.12; }
+      .hero p.lead { font-size: 14px; line-height: 1.6; margin-bottom: 24px; }
+      .hero-actions { gap: 10px; margin-bottom: 32px; }
+      .hero-actions .btn {
+        width: 100%;
+        min-height: 44px;
+        padding: 11px 16px;
+        white-space: normal;
+      }
+      .hero-meta {
+        justify-content: flex-start;
+        gap: 10px;
+        font-size: 11.5px;
+      }
+      .hero-meta-item {
+        width: 100%;
+        align-items: flex-start;
+      }
+      .features-grid { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .section { padding: 48px 0; }
+      .section-head { margin-bottom: 30px; }
+      .section-tag { font-size: 11.5px; margin-bottom: 10px; }
+      .section-title { font-size: 25px; line-height: 1.22; }
+      .section-sub { font-size: 14px; line-height: 1.6; }
+      .feature-card,
+      .step-card,
+      .pricing-card { padding: 20px; border-radius: 14px; }
+      .feature-card h3 { font-size: 16px; }
+      .feature-card p,
+      .step-card p,
+      .pricing-features { font-size: 13px; }
+      .pricing-price { font-size: 25px; }
+      .pricing-desc { min-height: 0; }
+      .pricing-cta { min-height: 40px; display: inline-flex; align-items: center; justify-content: center; }
+      .faq-q { padding: 15px 16px; font-size: 14px; line-height: 1.35; }
+      .faq-a-inner { padding: 0 16px 16px; font-size: 13px; }
+      .cta-banner { padding: 30px 18px; border-radius: 18px; }
+      .cta-banner h2 { font-size: 23px; line-height: 1.25; }
+      .cta-banner p { font-size: 14px; }
+      .footer { padding: 36px 0 26px; }
+      .footer-grid { gap: 22px; margin-bottom: 28px; }
+      .footer-bottom { align-items: flex-start; font-size: 11.5px; }
+    }
+
+    @media (max-width: 380px) {
+      .container { padding: 0 12px; }
+      .nav-actions .btn-ghost { display: none; }
+      .hero h1 { font-size: 27px; }
+      .section-title { font-size: 23px; }
+    }
+
+    /* Product-led landing direction. The proof panel demonstrates a real API
+       workflow instead of presenting a decorative fake dashboard. */
+    .hero-layout { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(360px, .95fr); gap: 64px; align-items: center; text-align: left; }
+    .hero-layout .hero-inner { max-width: 680px; margin: 0; text-align: left; }
+    .hero-layout h1 { text-align: left; }
+    .hero-layout .hero-actions { justify-content: flex-start; }
+    .hero-layout .hero-meta { justify-content: flex-start; }
+    .landing-menu-btn { display: none; min-width: 40px; padding: 0 10px; font-size: 17px; }
+    .hero-proof { border: 1px solid var(--border-light); border-radius: 18px; background: #0c131d; box-shadow: 0 28px 80px rgba(0,0,0,.34); overflow: hidden; }
+    .hero-proof-bar { display: flex; align-items: center; gap: 7px; padding: 14px 16px; border-bottom: 1px solid var(--border); color: var(--text-dim); font-size: 11px; }
+    .hero-proof-bar span { width: 7px; height: 7px; border-radius: 50%; background: #344155; }
+    .hero-proof-bar code { margin-left: 8px; color: var(--text-secondary); font-family: var(--font-mono); font-size: 10px; }
+    .hero-proof-body { padding: 22px; }
+    .hero-proof-kicker { color: var(--accent-hover); font: 700 10px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; }
+    .hero-proof h2 { margin: 9px 0 7px; font-family: var(--font-title); font-size: 22px; letter-spacing: -.4px; }
+    .hero-proof p { margin-bottom: 18px; color: var(--text-muted); font-size: 13px; line-height: 1.55; }
+    .hero-code { margin: 0; padding: 16px; overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; background: #091019; color: #b8c8e5; font: 11px/1.75 var(--font-mono); }
+    .hero-code .method { color: #78d9a0; }
+    .hero-code .path { color: #8eb0ff; }
+    .hero-proof-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 11px; }
+    .hero-proof-footer strong { color: #79d89c; font-weight: 600; }
+    .text-link { color: var(--accent-hover); font-weight: 700; }
+    .text-link:hover { color: var(--text); }
+    @media (max-width: 980px) {
+      .landing-menu-btn { display: inline-flex; }
+      .navbar .nav-actions > .btn-primary { display: none; }
+      .navbar .nav-actions { gap: 8px; }
+      .navbar .nav-links { display: none; }
+      .navbar .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(15, 17, 21, 0.97);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-bottom: 1px solid var(--border);
+        padding: 8px 0 12px;
+        z-index: 200;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+      }
+      .navbar .nav-links.open a {
+        width: 100%;
+        padding: 11px 24px;
+        font-size: 15px;
+        border-bottom: 1px solid rgba(255,255,255,0.04);
+      }
+      .navbar .nav-links.open a:last-child { border-bottom: none; }
+      .hero-layout { grid-template-columns: 1fr; gap: 38px; }
+      .hero-layout .hero-inner { max-width: 760px; margin: 0 auto; text-align: center; }
+      .hero-layout h1 { text-align: center; }
+      .hero-layout .hero-actions, .hero-layout .hero-meta { justify-content: center; }
+      .hero-proof { max-width: 680px; width: 100%; margin: 0 auto; }
+    }
+    @media (max-width: 680px) {
+      .hero-layout { gap: 28px; }
+      .hero-proof-body { padding: 18px; }
+      .hero-proof h2 { font-size: 19px; }
+      .hero-code { font-size: 10px; }
+      .hero-proof-footer { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-proof { animation: flowra-proof-float 7s ease-in-out infinite; }
+      .hero-badge .dot { animation: flowra-status-pulse 2.4s ease-in-out infinite; }
+    }
+    @keyframes flowra-proof-float { 0%, 100% { transform:translateY(0); } 50% { transform:translateY(-10px); } }
+    @keyframes flowra-status-pulse { 0%, 100% { opacity:.55; transform:scale(.85); } 50% { opacity:1; transform:scale(1.2); } }
+
+    /* ===== Enhanced Animations ===== */
+    /* Ambient hero orbs */
+    .hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(80px);
+    }
+    .hero-orb-1 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(59,130,246,0.12) 0%, transparent 70%);
+      top: -180px; left: -100px;
+    }
+    .hero-orb-2 {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(139,92,246,0.08) 0%, transparent 70%);
+      top: -80px; right: -80px;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-orb-1 { animation: flowra-orb-drift-1 14s ease-in-out infinite; }
+      .hero-orb-2 { animation: flowra-orb-drift-2 18s ease-in-out infinite; }
+    }
+    @keyframes flowra-orb-drift-1 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(40px, 30px) scale(1.08); }
+      66% { transform: translate(-20px, 50px) scale(0.95); }
+    }
+    @keyframes flowra-orb-drift-2 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-30px, 40px) scale(1.1); }
+    }
+
+    /* Feature card hover shimmer */
+    .feature-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, transparent 40%, rgba(59,130,246,0.04) 100%);
+      opacity: 0;
+      transition: opacity 0.35s;
+      pointer-events: none;
+    }
+    .feature-card:hover::before { opacity: 1; }
+    .feature-card:hover { transform: translateY(-5px); box-shadow: 0 8px 32px rgba(0,0,0,0.18); border-color: rgba(59,130,246,0.22); }
+
+    /* Pricing card Popular glow */
+    @media (prefers-reduced-motion: no-preference) {
+      .pricing-card.popular { animation: flowra-popular-glow 4s ease-in-out infinite; }
+    }
+    @keyframes flowra-popular-glow {
+      0%, 100% { box-shadow: 0 0 0 1px var(--accent), 0 20px 40px rgba(59,130,246,0.12); }
+      50% { box-shadow: 0 0 0 1px var(--accent), 0 20px 50px rgba(59,130,246,0.22); }
+    }
+
+    /* CTA banner animated border */
+    .cta-banner {
+      position: relative;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .cta-banner { animation: flowra-cta-glow 6s ease-in-out infinite; }
+    }
+    @keyframes flowra-cta-glow {
+      0%, 100% { border-color: rgba(59,130,246,0.25); }
+      50% { border-color: rgba(59,130,246,0.5); }
+    }
+
+    /* Step card number pulse */
+    .step-num { transition: transform 0.2s, box-shadow 0.2s; }
+    .step-card:hover .step-num { transform: scale(1.1); box-shadow: 0 0 0 4px rgba(59,130,246,0.2); }
+    .step-card { transition: transform 0.2s, border-color 0.2s; }
+    .step-card:hover { transform: translateY(-4px); border-color: var(--border-light); }
+  </style>
+</head>
+<body>
+  <!-- ===== Navbar ===== -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="." class="brand">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 3.5C4.9 3.5 4 4.4 4 5.5V18.5C4 19.6 4.9 20.5 6 20.5C6.5 20.5 7 20.3 7.4 20L19.2 13C20 12.5 20 11.5 19.2 11L7.4 4C7 3.7 6.5 3.5 6 3.5ZM6 6.5L15.4 12L6 17.5V6.5Z" fill="url(#flowra-logo-grad)" fill-rule="evenodd" clip-rule="evenodd"/><defs><linearGradient id="flowra-logo-grad" x1="4" y1="3.5" x2="20" y2="20.5" gradientUnits="userSpaceOnUse"><stop stop-color="#3B82F6"/><stop offset="1" stop-color="#60A5FA"/></linearGradient></defs></svg>
+        </span>
+        <span>Flowra</span>
+      </a>
+       <nav class="nav-links" id="landingNav" aria-label="Navigasi utama">
+        <a href="#features" data-en="Features" data-id="Fitur">Fitur</a>
+        <a href="#how" data-en="How It Works" data-id="Cara Kerja">Cara Kerja</a>
+        <a href="#pricing" data-en="Pricing" data-id="Harga">Harga</a>
+        <a href="#faq" data-en="FAQ" data-id="FAQ">FAQ</a>
+        <a href="api/docs/" data-en="API Docs" data-id="API Docs">API Docs</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn-lang" id="langSwitcher"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:4px;"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>ID</span></button>
+        <a href="login" class="btn btn-ghost" id="navAuthBtn" data-en="Login" data-id="Masuk">Masuk</a>
+        <a href="login?register=1" class="btn btn-primary" data-en="Get Started" data-id="Daftar Gratis">Daftar Gratis</a>
+        <button class="btn btn-ghost landing-menu-btn" id="landingMenuBtn" type="button" aria-label="Buka navigasi" aria-controls="landingNav" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="2" y1="5" x2="16" y2="5"/><line x1="2" y1="9" x2="16" y2="9"/><line x1="2" y1="13" x2="16" y2="13"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Hero ===== -->
+   <section class="hero">
+    <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
+    <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
+    <div class="container">
+      <div class="hero-layout">
+        <div class="hero-inner" data-aos="fade-up" data-aos-duration="700">
+         <div class="hero-badge">
+           <span class="dot"></span>
+           <span data-en="Video operations, from one workspace" data-id="Operasional video dari satu workspace">Operasional video dari satu workspace</span>
+         </div>
+        <h1 data-en="Automate your <span class='accent-text'>video uploads</span> to YouTube" data-id="Otomatisasi <span class='accent-text'>upload video</span> ke YouTube">
+          Otomatisasi <span class="accent-text">upload video</span> ke YouTube
+        </h1>
+         <p class="lead" data-en="Render clips, generate metadata, and schedule publishing from one workspace." data-id="Render video, buat metadata, dan jadwalkan publikasi dari satu workspace.">
+           Render video, buat metadata, dan jadwalkan publikasi dari satu workspace.
+        </p>
+        <div class="hero-actions">
+          <a href="login?register=1" class="btn btn-primary btn-lg" data-en="Start Free Now" data-id="Mulai Gratis Sekarang">Mulai Gratis Sekarang</a>
+          <a href="#pricing" class="btn btn-ghost btn-lg" data-en="View Pricing" data-id="Lihat Harga">Lihat Harga</a>
+        </div>
+         </div>
+        <aside class="hero-proof" aria-label="Flowra API workflow preview" data-aos="fade-left" data-aos-delay="180" data-aos-duration="800">
+         <div class="hero-proof-bar"><span></span><span></span><span></span><code>flowra/api/tasks</code></div>
+         <div class="hero-proof-body">
+           <span class="hero-proof-kicker">API workflow</span>
+           <h2 data-en="Ship the queue from your own tools" data-id="Kirim antrean dari tool Anda">Kirim antrean dari tool Anda</h2>
+           <p data-en="Create tasks, apply metadata, and monitor publishing from a signed API request." data-id="Buat task, terapkan metadata, dan pantau publikasi dari request API yang aman.">Buat task, terapkan metadata, dan pantau publikasi dari request API yang aman.</p>
+           <pre class="hero-code"><span class="method">POST</span> <span class="path">/api/tasks/import-url</span>
+{
+  "url": "https://example.com/video.mp4",
+  "mode": "render",
+  "privacy": "public"
+}</pre>
+           <div class="hero-proof-footer"><span>Response <strong>200 OK</strong></span><a href="api/docs/" class="text-link" data-en="Read the API docs" data-id="Baca dokumentasi API">Baca dokumentasi API</a></div>
+         </div>
+       </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Features ===== -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-head" data-aos="fade-up">
+        <span class="section-tag" data-en="Features" data-id="Fitur">Fitur</span>
+        <h2 class="section-title" data-en="Everything you need to scale your channel" data-id="Semua yang Anda butuhkan untuk scaling channel">Semua yang Anda butuhkan untuk scaling channel</h2>
+        <p class="section-sub" data-en="Built for creators who want to spend more time creating, less time uploading." data-id="Dirancang untuk kreator yang ingin lebih banyak berkarya, lebih sedikit mengupload.">Dirancang untuk kreator yang ingin lebih banyak berkarya, lebih sedikit mengupload.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="0">
+          <div class="feature-icon blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8Z"/><rect width="14" height="12" x="2" y="6" rx="2"/></svg>
+          </div>
+          <h3 data-en="Intro & Outro Rendering" data-id="Render Intro & Outro">Render Intro & Outro</h3>
+          <p data-en="Automatically combine raw clips with watermarks, background music, TTS hooks, and outro templates right on our server." data-id="Gabungkan klip mentah secara otomatis dengan watermark, musik latar, hook TTS, dan template outro langsung di server kami.">Gabungkan klip mentah secara otomatis dengan watermark, musik latar, hook TTS, dan template outro langsung di server kami.</p>
+        </div>
+
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="70">
+          <div class="feature-icon violet">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg>
+          </div>
+          <h3 data-en="Lyrics Video" data-id="Lyrics Video">Lyrics Video</h3>
+          <p data-en="Upload an MP3 or M4A, review synced lyrics, then render vertical or widescreen lyric videos directly into your YouTube queue." data-id="Upload MP3 atau M4A, cek lirik tersinkron, lalu render video lirik vertikal atau widescreen langsung ke antrean YouTube.">Upload MP3 atau M4A, cek lirik tersinkron, lalu render video lirik vertikal atau widescreen langsung ke antrean YouTube.</p>
+        </div>
+
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="140">
+          <div class="feature-icon purple">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-4-4 4 4 0 0 1-4-4 10 10 0 0 0-2 0Z"/><circle cx="8" cy="10" r="1"/><circle cx="14" cy="14" r="1"/><circle cx="9" cy="16" r="1"/></svg>
+          </div>
+          <h3 data-en="AI Metadata Generator" data-id="Generator Metadata AI">Generator Metadata AI</h3>
+          <p data-en="Powered by Advanced AI to instantly generate SEO-optimized titles, descriptions, and tag variations for every upload." data-id="Didukung AI cerdas untuk membuat judul, deskripsi, dan tag yang ramah SEO secara instan untuk setiap upload.">Didukung AI cerdas untuk membuat judul, deskripsi, dan tag yang ramah SEO secara instan untuk setiap upload.</p>
+        </div>
+
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="0">
+          <div class="feature-icon green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 2v4"/><path d="M16 2v4"/><path d="m9 16 2 2 4-4"/></svg>
+          </div>
+          <h3 data-en="Smart Scheduling" data-id="Penjadwalan Cerdas">Penjadwalan Cerdas</h3>
+          <p data-en="Keep your upload consistency. Set custom intervals, calendar slots, and automate your publishing flow." data-id="Jaga konsistensi postingan. Atur interval kustom, slot kalender, dan otomatisasi alur publikasi video Anda.">Jaga konsistensi postingan. Atur interval kustom, slot kalender, dan otomatisasi alur publikasi video Anda.</p>
+        </div>
+
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="70">
+          <div class="feature-icon pink">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </div>
+          <h3 data-en="Video Import &amp; Sync Tools" data-id="Alat Import &amp; Sinkronisasi Video">Alat Import &amp; Sinkronisasi Video</h3>
+          <p data-en="Import video assets straight via direct URLs, customize with AI metadata, and publish to YouTube Shorts in a single click." data-id="Import aset video langsung via link URL, kustomisasi dengan metadata AI, dan publikasikan ke YouTube Shorts dalam sekali klik.">Import aset video langsung via link URL, kustomisasi dengan metadata AI, dan publikasikan ke YouTube Shorts dalam sekali klik.</p>
+        </div>
+
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="140">
+          <div class="feature-icon orange">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L21 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/></svg>
+          </div>
+          <h3 data-en="API Keys & Webhooks" data-id="Kunci API & Webhook">Kunci API & Webhook</h3>
+          <p data-en="Build automated workflows. Integrate Flowra with n8n, Make, Zapier, or your own apps via signed API keys and webhooks." data-id="Bangun alur otomatis. Integrasikan Flowra dengan n8n, Make, Zapier, atau aplikasi Anda sendiri lewat kunci API dan webhook.">Bangun alur otomatis. Integrasikan Flowra dengan n8n, Make, Zapier, atau aplikasi Anda sendiri lewat kunci API dan webhook.</p>
+        </div>
+
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="210">
+          <div class="feature-icon teal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
+          </div>
+          <h3 data-en="Asset Library" data-id="Perpustakaan Aset">Perpustakaan Aset</h3>
+          <p data-en="Store background audio, overlays, fonts, and production assets in a role-restricted library ready to reuse." data-id="Simpan audio, overlay, font, dan aset produksi di library dengan batasan role.">Simpan audio, overlay, font, dan aset produksi di library dengan batasan role.</p>
+        </div>
+
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="280">
+          <div class="feature-icon blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+          </div>
+          <h3 data-en="AI Comment Assistant" data-id="Asisten Komentar AI">Asisten Komentar AI</h3>
+          <p data-en="Smart priority scoring to highlight questions, filter spam, and auto-reply using your custom channel persona." data-id="Skor prioritas cerdas untuk menonjolkan pertanyaan, filter spam, dan balas otomatis dengan gaya persona channel Anda.">Skor prioritas cerdas untuk menonjolkan pertanyaan, filter spam, dan balas otomatis dengan gaya persona channel Anda.</p>
+        </div>
+
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="140">
+          <div class="feature-icon orange">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><line x1="6" y1="9" x2="6" y2="21"/></svg>
+          </div>
+          <h3 data-en="Video Optimizer Platform" data-id="Platform Video Optimizer">Platform Video Optimizer</h3>
+          <p data-en="Automatic BT.709 color correction, moov atom faststart, GOP normalization, and platform bypass encoding — ensures every video passes YouTube's processing pipeline cleanly." data-id="Koreksi warna BT.709 otomatis, moov atom faststart, normalisasi GOP, dan encoding bypass platform — memastikan setiap video lolos pipeline pemrosesan YouTube dengan bersih.">Koreksi warna BT.709 otomatis, moov atom faststart, normalisasi GOP, dan encoding bypass platform — memastikan setiap video lolos pipeline pemrosesan YouTube dengan bersih.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== How It Works ===== -->
+  <section class="section" id="how" style="background: var(--bg-soft);">
+    <div class="container">
+      <div class="section-head" data-aos="fade-up">
+        <span class="section-tag" data-en="How It Works" data-id="Cara Kerja">Cara Kerja</span>
+        <h2 class="section-title" data-en="From raw clip to published in 4 steps" data-id="Dari klip mentah sampai tayang dalam 4 langkah">Dari klip mentah sampai tayang dalam 4 langkah</h2>
+        <p class="section-sub" data-en="No ffmpeg, no scripts, no headaches. Just upload and let Flowra handle the rest." data-id="Tanpa ffmpeg, tanpa script, tanpa pusing. Cukup upload, biarkan Flowra urus sisanya.">Tanpa ffmpeg, tanpa script, tanpa pusing. Cukup upload, biarkan Flowra urus sisanya.</p>
+      </div>
+
+      <div class="steps">
+        <div class="step-card" data-aos="fade-up" data-aos-delay="0">
+          <div class="step-num">1</div>
+          <h4 data-en="Upload your clips" data-id="Upload klip Anda">Upload klip Anda</h4>
+          <p data-en="Drag-and-drop or paste a URL. Batch import as many videos as you need in one go." data-id="Drag-and-drop atau tempel URL. Import batch sebanyak yang Anda butuhkan sekaligus.">Drag-and-drop atau tempel URL. Import batch sebanyak yang Anda butuhkan sekaligus.</p>
+        </div>
+        <div class="step-card" data-aos="fade-up" data-aos-delay="90">
+          <div class="step-num">2</div>
+          <h4 data-en="Pick a template" data-id="Pilih template">Pilih template</h4>
+          <p data-en="Apply an intro/outro template and let AI generate titles, descriptions, and tags for you." data-id="Terapkan template intro/outro dan biarkan AI membuat judul, deskripsi, serta tag untuk Anda.">Terapkan template intro/outro dan biarkan AI membuat judul, deskripsi, serta tag untuk Anda.</p>
+        </div>
+        <div class="step-card" data-aos="fade-up" data-aos-delay="180">
+          <div class="step-num">3</div>
+          <h4 data-en="Schedule & connect" data-id="Jadwalkan & hubungkan">Jadwalkan & hubungkan</h4>
+          <p data-en="Connect your YouTube channel, pick a time slot, and Flowra queues the upload automatically." data-id="Hubungkan channel YouTube Anda, pilih slot waktu, Flowra otomatis mengantrikan upload.">Hubungkan channel YouTube Anda, pilih slot waktu, Flowra otomatis mengantrikan upload.</p>
+        </div>
+        <div class="step-card" data-aos="fade-up" data-aos-delay="270">
+          <div class="step-num">4</div>
+          <h4 data-en="Auto-publish" data-id="Publish otomatis">Publish otomatis</h4>
+          <p data-en="Flowra renders, uploads, and publishes on schedule with real-time progress via WebSocket." data-id="Flowra render, upload, dan publish sesuai jadwal dengan progres real-time via WebSocket.">Flowra render, upload, dan publish sesuai jadwal dengan progres real-time via WebSocket.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Pricing ===== -->
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="section-head" data-aos="fade-up">
+        <span class="section-tag" data-en="Pricing" data-id="Harga">Harga</span>
+        <h2 class="section-title" data-en="Pick a plan that grows with you" data-id="Pilih paket yang tumbuh dengan Anda">Pilih paket yang tumbuh dengan Anda</h2>
+        <p class="section-sub" data-en="Transparent pricing in Rupiah. Upgrade, downgrade, or cancel anytime without lock-in." data-id="Harga transparan dalam Rupiah. Upgrade, downgrade, atau berhenti kapan saja tanpa ikatan.">Harga transparan dalam Rupiah. Upgrade, downgrade, atau berhenti kapan saja tanpa ikatan.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="pricing-card" data-aos="fade-up" data-aos-delay="0">
+          <div class="pricing-name">Free</div>
+          <div class="pricing-desc" data-en="For trying things out" data-id="Untuk mencoba">Untuk mencoba</div>
+          <div class="pricing-price">Rp 0<span data-en="/mo" data-id="/bln">/bln</span></div>
+          <ul class="pricing-features">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-en="5 uploads/mo" data-id="5 upload/bulan">5 upload/bulan</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-en="1 channel" data-id="1 channel">1 channel</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-en="5 AI queries/mo" data-id="5 AI/bulan">5 AI/bulan</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-en="3 AI Backgrounds/mo" data-id="3 Background AI/bulan">3 Background AI/bulan</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-en="1 video import/mo" data-id="1 video import/bulan">1 video import/bulan</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-en="1 Lyrics Video/mo" data-id="1 Lyrics Video/bulan">1 Lyrics Video/bulan</span></li>
+            <li class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span data-en="Comment reply: Disabled" data-id="Balas komentar: Nonaktif">Balas komentar: Nonaktif</span></li>
+            <li class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span data-en="Smart Scheduling" data-id="Smart Scheduling">Smart Scheduling</span></li>
+            <li class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span data-en="Library: 1 slot" data-id="Library: 1 slot">Library: 1 slot</span></li>
+            <li class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span data-en="No API Keys" data-id="Tanpa API Keys">Tanpa API Keys</span></li>
+          </ul>
+          <a href="login" class="pricing-cta ghost" data-en="Try Now" data-id="Coba Sekarang">Coba Sekarang</a>
+        </div>
+
+        <div class="pricing-card" data-aos="fade-up" data-aos-delay="90">
+          <div class="pricing-name">Starter</div>
+          <div class="pricing-desc" data-en="For solo creators" data-id="Untuk kreator solo">Untuk kreator solo</div>
+          <div class="pricing-price">Rp 29.000<span data-en="/mo" data-id="/bln">/bln</span></div>
+          <ul class="pricing-features">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-en="30 uploads/mo" data-id="30 upload/bulan">30 upload/bulan</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-en="3 channels" data-id="3 channel">3 channel</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-en="50 AI queries/mo" data-id="50 AI/bulan">50 AI/bulan</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-en="20 AI Backgrounds/mo" data-id="20 Background AI/bulan">20 Background AI/bulan</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-en="15 video imports/mo" data-id="15 video import/bulan">15 video import/bulan</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-en="5 Lyrics Videos/mo" data-id="5 Lyrics Video/bulan">5 Lyrics Video/bulan</span></li>
+            <li class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span data-en="Comment reply: Disabled" data-id="Balas komentar: Nonaktif">Balas komentar: Nonaktif</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-en="Smart Scheduling" data-id="Smart Scheduling">Smart Scheduling</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-en="Library: 10 slots" data-id="Library: 10 slot">Library: 10 slot</span></li>
+            <li class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span data-en="No API Keys" data-id="Tanpa API Keys">Tanpa API Keys</span></li>
+          </ul>
+          <a href="login?register=1" class="pricing-cta accent-green" data-en="Get Started" data-id="Mulai Starter">Mulai Starter</a>
+        </div>
+
+        <div class="pricing-card popular" id="premiumCard" data-pop="POPULER" data-aos="fade-up" data-aos-delay="180">
+          <div class="pricing-name">Pro</div>
+          <div class="pricing-desc" data-en="For growing channels" data-id="Untuk channel berkembang">Untuk channel berkembang</div>
+          <div class="pricing-price">Rp 79.000<span data-en="/mo" data-id="/bln">/bln</span></div>
+          <ul class="pricing-features">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-en="100 uploads/mo" data-id="100 upload/bulan">100 upload/bulan</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-en="10 channels" data-id="10 channel">10 channel</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-en="200 AI queries/mo" data-id="200 AI/bulan">200 AI/bulan</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-en="80 AI Backgrounds/mo" data-id="80 Background AI/bulan">80 Background AI/bulan</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-en="50 video imports/mo" data-id="50 video import/bulan">50 video import/bulan</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-en="20 Lyrics Videos/mo" data-id="20 Lyrics Video/bulan">20 Lyrics Video/bulan</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-en="10 AI comment replies/day" data-id="10 balasan komentar AI/hari">10 balasan komentar AI/hari</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-en="Smart Scheduling" data-id="Smart Scheduling">Smart Scheduling</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-en="Unlimited library" data-id="Library tak terbatas">Library tak terbatas</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-en="3 API Keys &amp; Webhooks" data-id="3 API Keys &amp; Webhook">3 API Keys & Webhook</span></li>
+          </ul>
+          <a href="login?register=1" class="pricing-cta primary" data-en="Get Pro Now" data-id="Mulai Pro">Mulai Pro</a>
+        </div>
+
+        <div class="pricing-card" data-aos="fade-up" data-aos-delay="270">
+          <div class="pricing-name">Agency</div>
+          <div class="pricing-desc" data-en="For teams & resellers" data-id="Untuk tim & reseller">Untuk tim & reseller</div>
+          <div class="pricing-price">Rp 199.000<span data-en="/mo" data-id="/bln">/bln</span></div>
+          <ul class="pricing-features">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-en="250 uploads/mo" data-id="250 upload/bulan">250 upload/bulan</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-en="25 channels" data-id="25 channel">25 channel</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-en="500 AI queries/mo" data-id="500 AI/bulan">500 AI/bulan</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-en="200 AI Backgrounds/mo" data-id="200 Background AI/bulan">200 Background AI/bulan</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-en="125 video imports/mo" data-id="125 video import/bulan">125 video import/bulan</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-en="50 Lyrics Videos/mo" data-id="50 Lyrics Video/bulan">50 Lyrics Video/bulan</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-en="30 AI comment replies/day" data-id="30 balasan komentar AI/hari">30 balasan komentar AI/hari</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-en="Smart Scheduling" data-id="Smart Scheduling">Smart Scheduling</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-en="Unlimited library" data-id="Library tak terbatas">Library tak terbatas</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-en="8 API Keys &amp; Webhooks" data-id="8 API Keys &amp; Webhook">8 API Keys &amp; Webhook</span></li>
+          </ul>
+          <a href="login?register=1" class="pricing-cta accent-orange" data-en="Get Agency" data-id="Mulai Agency">Mulai Agency</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="section" id="faq" style="background: var(--bg-soft);">
+    <div class="container">
+      <div class="section-head" data-aos="fade-up">
+        <span class="section-tag" data-en="FAQ" data-id="FAQ">FAQ</span>
+        <h2 class="section-title" data-en="Questions, answered" data-id="Pertanyaan, terjawab">Pertanyaan, terjawab</h2>
+      </div>
+
+      <div class="faq-list" data-aos="fade-up" data-aos-delay="100">
+        <div class="faq-item">
+           <button class="faq-q" aria-expanded="false" aria-controls="faq-answer-1">
+            <span data-en="Do I need a credit card to start?" data-id="Apakah perlu kartu kredit untuk mulai?">Apakah perlu kartu kredit untuk mulai?</span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+           <div class="faq-a" id="faq-answer-1">
+            <div class="faq-a-inner" data-en="No. The Free plan is genuinely free. There is no credit card requirement or trial timer." data-id="Tidak. Paket Free benar-benar gratis. Tidak ada syarat kartu kredit atau timer trial.">Tidak. Paket Free benar-benar gratis. Tidak ada syarat kartu kredit atau timer trial.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+           <button class="faq-q" aria-expanded="false" aria-controls="faq-answer-2">
+            <span data-en="Can I cancel anytime?" data-id="Apakah bisa berhenti kapan saja?">Apakah bisa berhenti kapan saja?</span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+           <div class="faq-a" id="faq-answer-2">
+            <div class="faq-a-inner" data-en="Yes. You can upgrade, downgrade, or cancel from Billing at any time. There are no hidden fees." data-id="Ya. Anda bisa upgrade, downgrade, atau berhenti dari halaman Billing kapan saja. Tidak ada biaya tersembunyi.">Ya. Anda bisa upgrade, downgrade, atau berhenti dari halaman Billing kapan saja. Tidak ada biaya tersembunyi.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+           <button class="faq-q" aria-expanded="false" aria-controls="faq-answer-3">
+            <span data-en="How does the public API work?" data-id="Bagaimana cara kerja API publik?">Bagaimana cara kerja API publik?</span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+           <div class="faq-a" id="faq-answer-3">
+            <div class="faq-a-inner" data-en="Generate an API key from your dashboard and send it in the X-API-Key header. The reference includes cURL, JavaScript, and Python examples." data-id="Buat API key dari dashboard lalu kirim melalui header X-API-Key. Referensi menyediakan contoh cURL, JavaScript, dan Python.">Buat API key dari dashboard lalu kirim melalui header X-API-Key. Referensi menyediakan contoh cURL, JavaScript, dan Python.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+           <button class="faq-q" aria-expanded="false" aria-controls="faq-answer-4">
+            <span data-en="Can I automate YouTube Shorts publishing?" data-id="Bisakah mengotomatisasi publikasi YouTube Shorts?">Bisakah mengotomatisasi publikasi YouTube Shorts?</span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+           <div class="faq-a" id="faq-answer-4">
+            <div class="faq-a-inner" data-en="Yes. Import video files or direct URLs, choose your channel, and Flowra applies optimized rendering, AI metadata, tags, and queues it directly for YouTube Shorts publishing." data-id="Ya. Import file video atau tautan URL langsung, pilih channel Anda, dan Flowra menerapkan render optimal, metadata AI, tag, serta memasukkannya langsung ke antrean publikasi YouTube Shorts.">Ya. Import file video atau tautan URL langsung, pilih channel Anda, dan Flowra menerapkan render optimal, metadata AI, tag, serta memasukkannya langsung ke antrean publikasi YouTube Shorts.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+           <button class="faq-q" aria-expanded="false" aria-controls="faq-answer-5">
+            <span data-en="Is my data safe?" data-id="Apakah data saya aman?">Apakah data saya aman?</span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+           <div class="faq-a" id="faq-answer-5">
+            <div class="faq-a-inner" data-en="All assets live in role-restricted folders. Other users cannot access your files, and API keys are hashed and scoped. Session tokens are never exposed in URLs." data-id="Semua aset disimpan di folder dengan batasan role. User lain tidak dapat mengakses file Anda, dan API key di-hash serta dibatasi scope. Token sesi tidak pernah diekspos di URL.">Semua aset disimpan di folder dengan batasan role. User lain tidak dapat mengakses file Anda, dan API key di-hash serta dibatasi scope. Token sesi tidak pernah diekspos di URL.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA Banner ===== -->
+  <section class="section">
+    <div class="container">
+      <div class="cta-banner" data-aos="zoom-in" data-aos-duration="650">
+        <h2 data-en="Ready to automate your uploads?" data-id="Siap mengotomatisasi upload Anda?">Siap mengotomatisasi upload Anda?</h2>
+        <p data-en="Let Flowra handle repetitive publishing work so you can focus on creating." data-id="Biarkan Flowra menangani pekerjaan publikasi berulang agar Anda fokus berkarya.">Biarkan Flowra menangani pekerjaan publikasi berulang agar Anda fokus berkarya.</p>
+        <div class="hero-actions" style="margin-bottom: 0;">
+          <a href="login?register=1" class="btn btn-primary btn-lg" data-en="Create Free Account" data-id="Buat Akun Gratis">Buat Akun Gratis</a>
+          <a href="api/docs/" class="btn btn-ghost btn-lg" data-en="Read API Docs" data-id="Baca API Docs">Baca API Docs</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="." class="brand">
+            <span class="brand-mark">
+              <svg viewBox="0 0 24 24" fill="#fff" xmlns="http://www.w3.org/2000/svg"><path d="M6 3.5C4.9 3.5 4 4.4 4 5.5V18.5C4 19.6 4.9 20.5 6 20.5C6.5 20.5 7 20.3 7.4 20L19.2 13C20 12.5 20 11.5 19.2 11L7.4 4C7 3.7 6.5 3.5 6 3.5ZM6 6.5L15.4 12L6 17.5V6.5Z" fill-rule="evenodd" clip-rule="evenodd"/></svg>
+            </span>
+            <span>Flowra</span>
+          </a>
+          <p data-en="All-in-one automation studio for YouTube Shorts and video creators." data-id="Studio otomatisasi all-in-one untuk kreator YouTube Shorts dan konten video.">Studio otomatisasi all-in-one untuk kreator YouTube Shorts dan konten video.</p>
+        </div>
+        <div class="footer-col">
+          <h5 data-en="Product" data-id="Produk">Produk</h5>
+          <a href="#features" data-en="Features" data-id="Fitur">Fitur</a>
+          <a href="#pricing" data-en="Pricing" data-id="Harga">Harga</a>
+          <a href="api/docs/" data-en="API Docs" data-id="API Docs">API Docs</a>
+        </div>
+        <div class="footer-col">
+          <h5 data-en="Account" data-id="Akun">Akun</h5>
+          <a href="login" data-en="Login" data-id="Masuk">Masuk</a>
+          <a href="login?register=1" data-en="Register" data-id="Daftar">Daftar</a>
+          <a href="dashboard" data-en="Dashboard" data-id="Dashboard">Dashboard</a>
+        </div>
+        <div class="footer-col">
+          <h5 data-en="Resources" data-id="Sumber Daya">Sumber Daya</h5>
+          <a href="#faq" data-en="FAQ" data-id="FAQ">FAQ</a>
+          <a href="#how" data-en="How It Works" data-id="Cara Kerja">Cara Kerja</a>
+          <a href="privacy" data-en="Privacy Policy" data-id="Kebijakan Privasi">Kebijakan Privasi</a>
+          <a href="terms" data-en="Terms of Service" data-id="Syarat &amp; Ketentuan">Syarat &amp; Ketentuan</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Flowra Studio.</span>
+        <span data-en="Built for creators, by creators." data-id="Dibuat untuk kreator, oleh kreator.">Dibuat untuk kreator, oleh kreator.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js" defer></script>
+  <script src="flowra-aos.js" defer></script>
+  <script src="landing.js?v=2.1.0" defer></script>
+</body>
+</html>

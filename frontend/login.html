@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0F1115">
+  <title>Flowra Studio — Login / Register</title>
+  <script src="login-init.js?v=1.0.0"></script>
+  <meta name="description" content="Masuk atau daftar ke akun Flowra Studio — Platform otomatisasi YouTube Shorts, AI metadata generator, dan smart scheduling.">
+  <link rel="canonical" href="https://app.example.com/login">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Flowra Studio">
+  <meta property="og:title" content="Flowra Studio — Login / Register">
+  <meta property="og:description" content="Masuk atau daftar ke akun Flowra Studio — Platform otomatisasi YouTube Shorts, AI metadata generator, dan smart scheduling.">
+  <meta property="og:url" content="https://app.example.com/login">
+  <meta property="og:image" content="https://app.example.com/brand/flowra-og.png">
+  <meta property="og:image:secure_url" content="https://app.example.com/brand/flowra-og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Flowra Studio — The Autonomous Creator Engine">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Flowra Studio — Login / Register">
+  <meta name="twitter:description" content="Platform otomatisasi YouTube Shorts, AI metadata generator, dan smart scheduling.">
+  <meta name="twitter:image" content="https://app.example.com/brand/flowra-og.png">
+  <meta name="twitter:image:alt" content="Flowra Studio">
+  <link rel="image_src" href="https://app.example.com/brand/flowra-og.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M6 3.5C4.9 3.5 4 4.4 4 5.5V18.5C4 19.6 4.9 20.5 6 20.5C6.5 20.5 7 20.3 7.4 20L19.2 13C20 12.5 20 11.5 19.2 11L7.4 4C7 3.7 6.5 3.5 6 3.5ZM6 6.5L15.4 12L6 17.5V6.5Z' fill='url(%23flowra-logo-grad)' fill-rule='evenodd' clip-rule='evenodd'/><defs><linearGradient id='flowra-logo-grad' x1='4' y1='3.5' x2='20' y2='20.5' gradientUnits='userSpaceOnUse'><stop stop-color='%233B82F6'/><stop offset='1' stop-color='%2360A5FA'/></linearGradient></defs></svg>">
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+  <style>
+    :root {
+      --bg: #0F1115;
+      --bg-card: #181C23;
+      --bg-soft: #1F2330;
+      --text: #FFFFFF;
+      --text-muted: #94A3B8;
+      --text-dim: #64748B;
+      --accent: #3B82F6;
+      --accent-hover: #60A5FA;
+      --accent-grad: linear-gradient(135deg, #3B82F6 0%, #60A5FA 100%);
+      --accent-soft: rgba(59, 130, 246, 0.12);
+      --border: #2B313C;
+      --border-light: #374151;
+      --border-soft: rgba(255, 255, 255, 0.06);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --error: #EF4444;
+      --success: #22C55E;
+      --font: 'Plus Jakarta Sans', 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-title: 'Outfit', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100vh;
+      max-height: 100vh;
+      margin: 0;
+      padding: 0;
+      overflow: hidden !important;
+      overscroll-behavior: none;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      display: flex;
+      position: relative;
+      overflow: hidden !important;
+    }
+
+    /* Custom sleek dark scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(59, 130, 246, 0.5);
+    }
+
+    /* Fix Chrome Autofill glaring white box */
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover, 
+    input:-webkit-autofill:focus, 
+    input:-webkit-autofill:active {
+      -webkit-box-shadow: 0 0 0 1000px #181C23 inset !important;
+      -webkit-text-fill-color: #FFFFFF !important;
+      transition: background-color 5000s ease-in-out 0s;
+      caret-color: #FFFFFF;
+    }
+
+    /* ===== Left brand panel (desktop) ===== */
+    .brand-panel {
+      flex: 0 0 440px;
+      max-width: 440px;
+      min-width: 0;
+      height: 100vh;
+      max-height: 100vh;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(59, 130, 246, 0.10) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(96, 165, 250, 0.06) 0%, transparent 50%),
+        linear-gradient(160deg, #0F1115 0%, #131721 100%);
+      border-right: 1px solid var(--border);
+      padding: 32px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden !important;
+    }
+
+    .brand-panel::before {
+      content: "";
+      position: absolute;
+      top: -40%;
+      left: -20%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.06) 0%, transparent 65%);
+      pointer-events: none;
+      animation: floatGlow 12s ease-in-out infinite;
+    }
+
+    @keyframes floatGlow {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(40px, 30px) scale(1.1); }
+    }
+
+    .brand-logo-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .brand-logo-row .logo-text {
+      font-family: var(--font-title);
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+    }
+
+    .brand-headline {
+      font-family: var(--font-title);
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.22;
+      letter-spacing: -0.8px;
+      margin: 22px 0 12px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .brand-headline .gradient {
+      background: var(--accent-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .brand-sub {
+      color: var(--text-muted);
+      font-size: 13.5px;
+      line-height: 1.6;
+      max-width: 340px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .brand-features {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .brand-feature {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .brand-feature .check {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      background: rgba(59, 130, 246, 0.10);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+    }
+
+    .brand-feature .check svg { width: 13px; height: 13px; }
+
+    .brand-footer {
+      font-size: 12px;
+      color: var(--text-dim);
+      position: relative;
+      z-index: 2;
+    }
+
+    .brand-footer a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .brand-footer a:hover { color: var(--accent); }
+
+    /* ===== Right form panel ===== */
+    .form-panel {
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 100vh;
+      max-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 24px;
+      position: relative;
+      overflow: hidden !important;
+    }
+
+    .form-glow {
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, rgba(96, 165, 250, 0.05) 0%, transparent 70%);
+      bottom: 0;
+      right: 0;
+      pointer-events: none;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 390px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Mobile-only compact logo */
+    .mobile-logo {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .mobile-logo .logo-text {
+      font-family: var(--font-title);
+      font-size: 22px;
+      font-weight: 800;
+      background: var(--accent-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-top: 8px;
+    }
+
+    .auth-head {
+      margin-bottom: 16px;
+    }
+
+    .auth-title {
+      font-family: var(--font-title);
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 4px;
+    }
+
+    .auth-subtitle {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border-soft);
+      position: relative;
+    }
+
+    .tab-btn {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 12.5px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: color 0.2s, background 0.25s;
+      position: relative;
+      z-index: 2;
+    }
+
+    .tab-btn.active {
+      background: var(--accent-grad);
+      color: #0a0e14;
+      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.25);
+    }
+
+    /* Form fields */
+    .form-group { margin-bottom: 11px; }
+
+    .form-group label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      letter-spacing: 0.2px;
+    }
+
+    .input-wrap { position: relative; }
+
+    .form-group input {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 13.5px;
+      padding: 10px 13px;
+      outline: none;
+      transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-group input::placeholder { color: var(--text-dim); }
+
+    .form-group input:focus {
+      border-color: var(--accent);
+      background: rgba(0, 0, 0, 0.4);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+
+    .pwd-toggle {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-dim);
+      cursor: pointer;
+      padding: 4px;
+      display: flex;
+      transition: color 0.2s;
+    }
+
+    .pwd-toggle:hover { color: var(--text); }
+    .pwd-toggle svg { width: 17px; height: 17px; }
+
+    .btn-submit {
+      width: 100%;
+      background: var(--accent-grad);
+      border: none;
+      border-radius: 10px;
+      color: #0a0e14;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 12px;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.15s, box-shadow 0.2s;
+      margin-top: 6px;
+      box-shadow: 0 6px 20px rgba(59, 130, 246, 0.2);
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.3);
+    }
+
+    .btn-submit:active { transform: translateY(0); }
+
+    .btn-submit:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .btn-submit .spinner {
+      display: none;
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(10, 14, 20, 0.3);
+      border-top-color: #0a0e14;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+
+    .btn-submit.loading .spinner { display: inline-block; }
+    .btn-submit.loading .btn-label { opacity: 0.85; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .alert-box {
+      background: rgba(239, 68, 68, 0.08);
+      border: 1px solid rgba(239, 68, 68, 0.25);
+      color: var(--error);
+      font-size: 12.5px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      margin-bottom: 14px;
+      display: none;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    .alert-box.show { display: block; animation: shake 0.35s; }
+
+    .alert-box.success {
+      background: rgba(34, 197, 94, 0.12);
+      border-color: rgba(34, 197, 94, 0.35);
+      color: #4ADE80;
+      animation: fadeInOtp 0.25s ease-out;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    /* OTP & Captcha elements */
+    .input-with-action {
+      display: flex;
+      gap: 8px;
+    }
+
+    .input-with-action input {
+      flex: 1;
+    }
+
+    .btn-action-otp {
+      flex-shrink: 0;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      color: var(--accent-hover);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 0 13px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-action-otp:hover:not(:disabled) {
+      background: rgba(59, 130, 246, 0.24);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-action-otp:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .otp-card {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(59, 130, 246, 0.28);
+      border-radius: 10px;
+      padding: 9px 11px;
+      margin-top: 8px;
+      animation: fadeInOtp 0.2s ease-out;
+    }
+
+    @keyframes fadeInOtp {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .otp-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 5px;
+    }
+
+    .otp-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #60A5FA;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .otp-label svg {
+      width: 12px;
+      height: 12px;
+      color: #60A5FA;
+    }
+
+    .otp-input-field {
+      width: 100% !important;
+      background: rgba(10, 15, 26, 0.95) !important;
+      border: 1px solid rgba(59, 130, 246, 0.35) !important;
+      border-radius: 8px !important;
+      color: #38BDF8 !important;
+      font-family: 'Outfit', 'Courier New', monospace !important;
+      font-size: 16px !important;
+      font-weight: 700 !important;
+      letter-spacing: 6px !important;
+      text-align: center !important;
+      padding: 7px 10px !important;
+      transition: all 0.2s !important;
+    }
+
+    .otp-input-field::placeholder {
+      letter-spacing: 1px !important;
+      font-size: 11.5px !important;
+      color: var(--text-dim) !important;
+      font-family: var(--font) !important;
+      font-weight: 400 !important;
+    }
+
+    .otp-input-field:focus {
+      border-color: #38BDF8 !important;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18) !important;
+      background: #0B1120 !important;
+    }
+
+    .otp-status-msg {
+      display: flex;
+      align-items: flex-start;
+      gap: 5px;
+      margin-top: 5px;
+      font-size: 11px;
+      color: #38BDF8;
+      line-height: 1.35;
+    }
+
+    .otp-status-msg svg {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+      margin-top: 1px;
+      color: #22C55E;
+    }
+
+    .turnstile-wrapper {
+      display: none;
+      justify-content: center;
+      margin: 8px 0;
+    }
+
+    .turnstile-wrapper.active {
+      display: flex;
+      min-height: 65px;
+    }
+
+    .form-foot {
+      text-align: center;
+      margin-top: 12px;
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
+    .form-foot a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .form-foot a:hover { color: var(--accent); }
+
+    .lang-switcher {
+      position: absolute;
+      top: 22px;
+      right: 22px;
+      display: flex;
+      gap: 6px;
+      z-index: 5;
+    }
+
+    .lang-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 100px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+      letter-spacing: 0.4px;
+    }
+
+    .lang-btn:hover { color: var(--text); border-color: var(--text-muted); }
+
+    .lang-btn.active {
+      color: #0a0e14;
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 860px) {
+      .brand-panel { display: none; }
+      .form-panel { padding: 24px 20px; }
+      .mobile-logo { display: flex; }
+      .lang-switcher { display: none !important; }
+    }
+
+    @media (max-width: 480px) {
+      html, body {
+        width: 100%;
+        max-width: 100%;
+        min-height: 100dvh;
+        overflow-x: hidden;
+        overflow-y: hidden;
+      }
+
+      body {
+        display: block;
+        font-size: 13px;
+        overscroll-behavior: none;
+      }
+
+      .form-panel {
+        min-height: 100dvh;
+        align-items: flex-start;
+        padding: 24px 16px 18px;
+        overflow-x: hidden;
+        overflow-y: hidden;
+      }
+
+      .form-glow {
+        width: 180px;
+        height: 180px;
+        right: 0;
+        bottom: 0;
+      }
+
+      .lang-switcher {
+        display: none !important;
+      }
+
+      .auth-card {
+        max-width: none;
+      }
+
+      .mobile-logo {
+        margin-bottom: 16px;
+      }
+
+      .mobile-logo svg {
+        width: 32px;
+        height: 32px;
+      }
+
+      .mobile-logo .logo-text {
+        margin-top: 6px;
+        font-size: 20px;
+      }
+
+      .auth-head {
+        margin-bottom: 16px;
+      }
+
+      .auth-title {
+        font-size: 21px;
+        line-height: 1.25;
+      }
+
+      .auth-subtitle {
+        font-size: 12px;
+        line-height: 1.5;
+      }
+
+      .tabs {
+        margin-bottom: 14px;
+      }
+
+      .tab-btn {
+        min-height: 36px;
+        padding: 8px 9px;
+        font-size: 12px;
+      }
+
+      .form-group {
+        margin-bottom: 11px;
+      }
+
+      .form-group label {
+        margin-bottom: 5px;
+        font-size: 11px;
+      }
+
+      .form-group input {
+        min-height: 40px;
+        padding: 10px 40px 10px 12px;
+        font-size: 12.5px;
+      }
+
+      .btn-submit {
+        min-height: 42px;
+        padding: 11px;
+        font-size: 13px;
+      }
+
+      .alert-box {
+        padding: 9px 11px;
+        font-size: 12px;
+        line-height: 1.45;
+      }
+
+      .form-foot {
+        margin-top: 14px;
+        font-size: 11px;
+        line-height: 1.5;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .form-panel { padding-left: 12px; padding-right: 12px; }
+      .auth-title { font-size: 20px; }
+      .mobile-logo { margin-bottom: 16px; }
+    }
+
+    @media (max-height: 580px) {
+      .form-panel {
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ===== Left brand panel (desktop only) ===== -->
+  <aside class="brand-panel">
+    <div class="brand-logo-row">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M6 3.5C4.9 3.5 4 4.4 4 5.5V18.5C4 19.6 4.9 20.5 6 20.5C6.5 20.5 7 20.3 7.4 20L19.2 13C20 12.5 20 11.5 19.2 11L7.4 4C7 3.7 6.5 3.5 6 3.5ZM6 6.5L15.4 12L6 17.5V6.5Z" fill="url(#brand-grad)" fill-rule="evenodd" clip-rule="evenodd"/>
+        <defs>
+          <linearGradient id="brand-grad" x1="4" y1="3.5" x2="20" y2="20.5" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#3B82F6"/>
+            <stop offset="1" stop-color="#60A5FA"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <span class="logo-text">Flowra</span>
+    </div>
+
+    <div>
+      <h2 class="brand-headline" data-en="Create. Schedule. <span class='gradient'>Auto-publish.</span>" data-id="Buat. Jadwalkan. <span class='gradient'>Publish otomatis.</span>">
+        Buat. Jadwalkan. <span class="gradient">Publish otomatis.</span>
+      </h2>
+      <p class="brand-sub" data-en="The all-in-one automation studio for YouTube Shorts creators. Render, generate AI metadata, and schedule — all from one dashboard." data-id="Studio otomatisasi all-in-one untuk kreator YouTube Shorts. Render, generate metadata AI, dan jadwalkan — semua dari satu dashboard.">
+        Studio otomatisasi all-in-one untuk kreator YouTube Shorts. Render, generate metadata AI, dan jadwalkan — semua dari satu dashboard.
+      </p>
+
+      <div class="brand-features">
+        <div class="brand-feature">
+          <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <span data-en="Intro/outro rendering & AI metadata" data-id="Render intro/outro & metadata AI">Render intro/outro & metadata AI</span>
+        </div>
+        <div class="brand-feature">
+          <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <span data-en="Smart scheduling & video import" data-id="Penjadwalan cerdas & import video">Penjadwalan cerdas & import video</span>
+        </div>
+        <div class="brand-feature">
+          <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <span data-en="Public API & Webhooks for automation" data-id="API publik & Webhook untuk otomasi">API publik & Webhook untuk otomasi</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="brand-footer">
+      <span data-en="New here?" data-id="Baru di sini?">Baru di sini?</span>
+      <a href="../" data-en="Learn more about Flowra" data-id="Pelajari lebih lanjut tentang Flowra">Pelajari lebih lanjut tentang Flowra</a>
+    </div>
+  </aside>
+
+  <!-- ===== Right form panel ===== -->
+  <main class="form-panel">
+    <div class="form-glow"></div>
+
+    <div class="lang-switcher">
+       <button class="lang-btn" id="langIdBtn">ID</button>
+       <button class="lang-btn" id="langEnBtn">EN</button>
+    </div>
+
+    <div class="auth-card">
+      <!-- Mobile logo (shown only on small screens) -->
+      <div class="mobile-logo">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6 3.5C4.9 3.5 4 4.4 4 5.5V18.5C4 19.6 4.9 20.5 6 20.5C6.5 20.5 7 20.3 7.4 20L19.2 13C20 12.5 20 11.5 19.2 11L7.4 4C7 3.7 6.5 3.5 6 3.5ZM6 6.5L15.4 12L6 17.5V6.5Z" fill="url(#mobile-grad)" fill-rule="evenodd" clip-rule="evenodd"/>
+          <defs>
+            <linearGradient id="mobile-grad" x1="4" y1="3.5" x2="20" y2="20.5" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#3B82F6"/>
+              <stop offset="1" stop-color="#60A5FA"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="logo-text">Flowra</span>
+      </div>
+
+      <div class="auth-head">
+        <h1 class="auth-title" id="authTitle" data-en="Welcome back" data-id="Selamat datang kembali">Selamat datang kembali</h1>
+        <p class="auth-subtitle" id="authSubtitle" data-en="Sign in to your Flowra account to continue." data-id="Masuk ke akun Flowra Anda untuk melanjutkan.">Masuk ke akun Flowra Anda untuk melanjutkan.</p>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" id="loginTab" data-en="Login" data-id="Masuk">Masuk</button>
+        <button class="tab-btn" id="registerTab" data-en="Register" data-id="Daftar">Daftar</button>
+      </div>
+
+      <div class="alert-box" id="alertBox" role="alert" aria-live="assertive"></div>
+
+       <form id="authForm" autocomplete="on">
+        <div class="form-group">
+          <label for="username" data-en="Username" data-id="Username">Username</label>
+          <input type="text" id="username" name="username" required autocomplete="username" data-ph-id="Masukkan username" data-ph-en="Enter username">
+        </div>
+
+        <div class="form-group" id="emailGroup" style="display: none;">
+          <label for="email" data-en="Email Address" data-id="Alamat Email">Alamat Email</label>
+          <div class="input-with-action">
+            <input type="email" id="email" name="email" autocomplete="email" data-ph-id="nama@domain.com" data-ph-en="name@domain.com">
+            <button type="button" class="btn-action-otp" id="sendOtpBtn" data-en="Send OTP" data-id="Kirim OTP">Kirim OTP</button>
+          </div>
+          <div class="otp-card" id="otpRow" style="display: none;">
+            <div class="otp-header">
+              <span class="otp-label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                <span data-en="6-Digit Verification Code" data-id="Kode Verifikasi 6-Digit">Kode Verifikasi 6-Digit</span>
+              </span>
+            </div>
+            <div class="otp-input-wrap">
+              <input type="text" id="otpCode" name="otpCode" class="otp-input-field" maxlength="6" inputmode="numeric" placeholder="123456" autocomplete="one-time-code" data-ph-id="123456" data-ph-en="123456">
+            </div>
+            <div class="otp-status-msg" id="otpHint">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+              <span id="otpHintText" data-en="Enter the 6-digit code sent to your email" data-id="Masukkan 6-digit kode yang dikirim ke email">Masukkan 6-digit kode yang dikirim ke email</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password" data-en="Password" data-id="Kata Sandi">Kata Sandi</label>
+          <div class="input-wrap">
+            <input type="password" id="password" name="password" required autocomplete="current-password" data-ph-id="••••••••" data-ph-en="••••••••">
+            <button type="button" class="pwd-toggle" id="pwdToggle" aria-label="Toggle password visibility">
+              <svg id="pwdEye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Cloudflare Turnstile CAPTCHA container -->
+        <div id="turnstileWidget" class="turnstile-wrapper"></div>
+
+        <button type="submit" class="btn-submit" id="submitBtn">
+          <span class="spinner"></span>
+          <span class="btn-label" data-en="Login" data-id="Masuk">Masuk</span>
+        </button>
+      </form>
+
+      <div class="form-foot">
+        <span id="footText" data-en="By continuing you agree to our Terms & Privacy." data-id="Dengan melanjutkan, Anda menyetujui Syarat & Privasi kami.">Dengan melanjutkan, Anda menyetujui Syarat & Privasi kami.</span>
+      </div>
+    </div>
+  </main>
+
+  <script src="login.js?v=2.0.1" defer></script>
+</body>
+</html>

@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Optimizer & Social Platform Bypass — Flowra Void Engine</title>
+  <meta name="description" content="Pre-optimize video containers and streams to bypass mobile app re-encoders on TikTok, YouTube Shorts, and Instagram Reels. Enforces +faststart atom placement, BT.709 gamut, and strict 2s closed GOP.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="/favicon.ico?v=32" sizes="any">
+  <link rel="shortcut icon" href="/favicon.ico?v=32">
+  <meta property="og:title" content="Video Optimizer - Flowra Void Engine">
+  <meta property="og:description" content="Pre-optimize video containers and streams to bypass mobile app re-encoders on TikTok, YouTube Shorts, and Instagram Reels.">
+  <link rel="stylesheet" href="style.css?v=2.10.3">
+  <style>
+    :root {
+      --bg-dark: #090B0E;
+      --bg-surface: #12161E;
+      --bg-card: #181D26;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(59, 130, 246, 0.3);
+      --accent-cyan: #06B6D4;
+      --accent-violet: #8B5CF6;
+      --accent-emerald: #10B981;
+      --accent-amber: #F59E0B;
+      --accent-rose: #F43F5E;
+    }
+    body {
+      background: var(--bg-dark);
+      color: #E2E8F0;
+      font-family: 'Outfit', sans-serif;
+      min-height: 100vh;
+      overflow-y: auto !important;
+      display: flex;
+      flex-direction: column;
+    }
+    .opt-header {
+      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(15, 17, 21, 0.7);
+      backdrop-filter: blur(16px);
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .opt-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #fff;
+    }
+    .opt-logo-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #3B82F6 0%, #8B5CF6 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+    }
+    .opt-logo-badge svg {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: #fff;
+      stroke-width: 2.2;
+    }
+    .opt-title-text {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .opt-sub-text {
+      font-size: 11px;
+      color: #94A3B8;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .opt-container {
+      max-width: 1080px;
+      margin: 32px auto 64px auto;
+      padding: 0 20px;
+      width: 100%;
+    }
+    .opt-hero {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+    .opt-hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      background: rgba(6, 182, 212, 0.1);
+      border: 1px solid rgba(6, 182, 212, 0.25);
+      color: var(--accent-cyan);
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .opt-hero h1 {
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #FFFFFF 0%, #CBD5E1 50%, #94A3B8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .opt-hero p {
+      color: #94A3B8;
+      font-size: 15px;
+      max-width: 640px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+    .opt-dropzone {
+      border: 2px dashed rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      background: rgba(24, 29, 38, 0.5);
+      backdrop-filter: blur(12px);
+      padding: 44px 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      position: relative;
+    }
+    .opt-dropzone:hover, .opt-dropzone.dragover {
+      border-color: #3B82F6;
+      background: rgba(59, 130, 246, 0.06);
+      transform: translateY(-2px);
+    }
+    .opt-drop-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.05);
+      margin: 0 auto 18px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #3B82F6;
+      transition: transform 0.25s ease;
+    }
+    .opt-dropzone:hover .opt-drop-icon {
+      transform: scale(1.1);
+    }
+    .opt-drop-icon svg {
+      width: 32px;
+      height: 32px;
+    }
+    .opt-file-info {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 20px;
+      margin-top: 24px;
+      display: none;
+    }
+    .opt-presets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin: 28px 0;
+    }
+    .opt-preset-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 20px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+    .opt-preset-card:hover {
+      border-color: rgba(255, 255, 255, 0.25);
+      background: #1D232F;
+    }
+    .opt-preset-card.active {
+      border-color: #3B82F6;
+      background: rgba(59, 130, 246, 0.08);
+      box-shadow: 0 0 0 1px #3B82F6;
+    }
+    .opt-preset-card.active::before {
+      content: '✓';
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #3B82F6;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .opt-preset-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .opt-preset-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .badge-lightning { background: rgba(245, 158, 11, 0.15); color: #F59E0B; }
+    .badge-bypass { background: rgba(6, 182, 212, 0.15); color: #06B6D4; }
+    .badge-clarity { background: rgba(139, 92, 246, 0.15); color: #A78BFA; }
+    .opt-preset-desc {
+      font-size: 13px;
+      color: #94A3B8;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+    .opt-preset-specs {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #64748B;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding-top: 10px;
+    }
+    .opt-action-bar {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      justify-content: flex-end;
+      margin-top: 24px;
+    }
+    .opt-btn {
+      padding: 12px 26px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      border: none;
+      font-family: inherit;
+    }
+    .opt-btn-primary {
+      background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+    }
+    .opt-btn-primary:hover {
+      background: linear-gradient(135deg, #60A5FA 0%, #3B82F6 100%);
+      transform: translateY(-1px);
+    }
+    .opt-btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+    .opt-progress-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 24px;
+      margin-top: 24px;
+      display: none;
+    }
+    .opt-progress-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 9999px;
+      overflow: hidden;
+      margin: 14px 0 10px 0;
+    }
+    .opt-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #06B6D4 0%, #3B82F6 50%, #8B5CF6 100%);
+      border-radius: 9999px;
+      transition: width 0.3s ease;
+    }
+    .opt-result-card {
+      background: #11151D;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 16px;
+      padding: 24px;
+      margin-top: 24px;
+      display: none;
+    }
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin: 16px 0;
+    }
+    .matrix-table th, .matrix-table td {
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .matrix-table th {
+      color: #64748B;
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 0.05em;
+    }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .pill-green { background: rgba(16, 185, 129, 0.15); color: #10B981; }
+    .pill-red { background: rgba(239, 68, 68, 0.15); color: #EF4444; }
+    .pill-amber { background: rgba(245, 158, 11, 0.15); color: #F59E0B; }
+  </style>
+</head>
+<body>
+
+  <!-- Topbar Header -->
+  <header class="opt-header">
+    <a href="/dashboard" class="opt-brand">
+      <div class="opt-logo-badge">
+        <svg viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
+      </div>
+      <div>
+        <div class="opt-title-text">Flowra Void Engine</div>
+        <div class="opt-sub-text">Video Optimizer & Platform Bypass</div>
+      </div>
+    </a>
+    <div style="display:flex;gap:12px;align-items:center;">
+      <button id="langToggleBtn" class="opt-btn" style="background:rgba(255,255,255,0.06);color:#fff;padding:6px 12px;font-size:12px;cursor:pointer;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:5px;"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>English</span></button>
+      <a href="/dashboard" class="opt-btn" style="background:rgba(255,255,255,0.06);color:#fff;text-decoration:none;padding:8px 16px;font-size:13px;" id="navBackBtn">Kembali ke Studio</a>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="opt-container">
+    <div class="opt-hero">
+      <div class="opt-hero-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"></path></svg>
+        <span id="heroBadge">TikTok, Reels & Shorts Ingest Profile Alignment</span>
+      </div>
+      <h1 id="heroTitle">Ultra-Quality Social Video Optimizer</h1>
+      <p id="heroDesc">Bypass re-encoding agresif pada aplikasi mobile sosial media. Terapkan <b>+faststart atom placement</b>, kunci <b>BT.709 color gamut</b>, dan sinkronkan <b>2s closed GOP cadence</b> agar tayang tajam tanpa banding.</p>
+    </div>
+
+    <!-- Dropzone Area -->
+    <div class="opt-dropzone" id="dropzone">
+      <input type="file" id="fileInput" accept="video/mp4,video/quicktime,video/webm" style="display:none">
+      <div class="opt-drop-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"></path></svg>
+      </div>
+      <h3 id="dropTitle" style="font-size:18px;font-weight:700;margin-bottom:6px;">Tarik video ke sini, atau klik untuk memilih berkas</h3>
+      <p id="dropSub" style="font-size:13px;color:#64748B;">Mendukung MP4, MOV, WebM hingga 2 GB. Dilengkapi <b>Client-side Atom Pre-flight</b> instan.</p>
+    </div>
+
+    <!-- Client-side / Server Inspection Card -->
+    <div class="opt-file-info" id="fileInfo">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:rgba(59,130,246,0.15);color:#3B82F6;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="17" x2="22" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/></svg></span>
+          <div>
+            <div id="fileName" style="font-weight:700;font-size:15px;color:#fff;">video.mp4</div>
+            <div id="fileMeta" style="font-size:12px;color:#64748B;">Memeriksa header...</div>
+          </div>
+        </div>
+        <div id="bypassScoreBadge" style="text-align:right;">
+          <div style="font-size:11px;color:#94A3B8;text-transform:uppercase;">Bypass Score</div>
+          <div id="scoreVal" style="font-size:18px;font-weight:800;color:var(--accent-cyan);">- / 100</div>
+        </div>
+      </div>
+      <div id="atomStatusBanner" style="padding:10px 14px;border-radius:10px;font-size:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);display:flex;align-items:center;gap:10px;">
+        <span id="atomDot" style="width:8px;height:8px;border-radius:50%;background:#F59E0B;display:inline-block;"></span>
+        <span id="atomText">Membaca susunan atom MP4 di browser...</span>
+      </div>
+    </div>
+
+    <!-- Presets Selection Grid -->
+    <div class="opt-presets-grid" id="presetsGrid">
+      <div class="opt-preset-card active" data-preset="platform_bypass">
+        <div class="opt-preset-title">
+          <span>Platform Bypass</span>
+          <span class="opt-preset-badge badge-bypass" id="bypassBadge">Direkomendasikan</span>
+        </div>
+        <div class="opt-preset-desc" id="bypassDesc">Transcode cerdas ke profil cluster ingest tier tinggi TikTok/Shorts. Mengunci BT.709 color gamut, CRF 16 master, dan closed GOP 2 detik.</div>
+        <div class="opt-preset-specs">CRF 16 • BT.709 Gamut • 2s GOP • 256k AAC</div>
+      </div>
+
+      <div class="opt-preset-card" data-preset="lightning">
+        <div class="opt-preset-title">
+          <span>Lightning Remux</span>
+          <span class="opt-preset-badge badge-lightning" id="lightningBadge">&lt; 2 Detik</span>
+        </div>
+        <div class="opt-preset-desc" id="lightningDesc">Zero re-encoding. Memindahkan atom 'moov' ke awal berkas secara instan agar lolos buffering stream tanpa mengulang proses render.</div>
+        <div class="opt-preset-specs">No Transcode • Faststart Only • Original Codec</div>
+      </div>
+
+      <div class="opt-preset-card" data-preset="extreme_clarity">
+        <div class="opt-preset-title">
+          <span>Extreme Clarity</span>
+          <span class="opt-preset-badge badge-clarity">High Motion 60fps</span>
+        </div>
+        <div class="opt-preset-desc">Normalisasi timebase 60 FPS seragam + subtle edge crisping. Khusus gameplay, konten aksi tinggi, dan video animasi detail.</div>
+        <div class="opt-preset-specs">CRF 15 • 60 FPS • Edge Crisping • BT.709</div>
+      </div>
+    </div>
+
+    <!-- Action Bar -->
+    <div class="opt-action-bar">
+      <span id="actionNote" style="font-size:13px;color:#64748B;">Pilih preset lalu klik Mulai Optimasi</span>
+      <button class="opt-btn opt-btn-primary" id="startBtn" disabled>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
+        <span>Mulai Optimasi Video</span>
+      </button>
+    </div>
+
+    <!-- Processing Progress Card -->
+    <div class="opt-progress-card" id="progressCard">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <div style="font-weight:700;font-size:15px;color:#fff;" id="progTitle">Mengoptimasi Stream Video...</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--accent-cyan);" id="progPercent">0%</div>
+      </div>
+      <div class="opt-progress-track">
+        <div class="opt-progress-fill" id="progFill"></div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#94A3B8;">
+        <span id="progMsg">Mengirim stream ke engine FFmpeg...</span>
+        <span id="progSpeed">Speed: 0x</span>
+      </div>
+    </div>
+
+    <!-- Completed Result Matrix -->
+    <div class="opt-result-card" id="resultCard">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:36px;height:36px;border-radius:50%;background:rgba(16,185,129,0.2);color:#10B981;display:flex;align-items:center;justify-content:center;font-size:18px;">✓</div>
+          <div>
+            <div style="font-weight:700;font-size:16px;color:#fff;">Optimasi Berhasil Selesai!</div>
+            <div style="font-size:12px;color:#10B981;" id="resultSummary">Video siap diunggah ke TikTok & YouTube Shorts dengan visual master.</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;">
+          <button class="opt-btn" id="saveAssetBtn" style="background:rgba(255,255,255,0.08);color:#fff;font-size:13px;padding:8px 16px;">Simpan ke Pustaka Aset</button>
+          <a id="downloadBtn" href="#" class="opt-btn opt-btn-primary" style="text-decoration:none;padding:8px 20px;font-size:13px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path></svg>
+            <span>Unduh Berkas</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Before vs After Specs Matrix -->
+      <table class="matrix-table" id="matrixTable">
+        <thead>
+          <tr>
+            <th>Spesifikasi</th>
+            <th>Sebelum (Asli)</th>
+            <th>Sesudah (Optimasi Void)</th>
+            <th>Status Bypass</th>
+          </tr>
+        </thead>
+        <tbody id="matrixBody">
+          <!-- Populated by JS -->
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="optimizer-page.js?v=1.2.0" defer></script>
+</body>
+</html>

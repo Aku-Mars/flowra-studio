@@ -1,0 +1,37 @@
+{
+  "name": "upload-yt-queue",
+  "version": "2.2.6",
+  "description": "Dashboard web untuk mengelola upload video ke YouTube secara batch & terjadwal",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node --test --test-concurrency=1 test/phase2-integrity.test.js test/release-2.2.6.test.js test/security-remediation.test.js test/idor-captcha-otp.test.js test/security-assessment-2026-10-17.test.js",
+    "test:e2e": "node --test --test-timeout=60000 test/e2e-smoke.test.js"
+  },
+  "keywords": [
+    "youtube",
+    "upload",
+    "queue",
+    "ffmpeg",
+    "gemini"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "better-sqlite3": "^13.0.3",
+    "express": "^4.19.2",
+    "google-auth-library": "10.9.1",
+    "googleapis": "173.0.0",
+    "multer": "^1.4.5-lts.1",
+    "node-cron": "4.6.0",
+    "node-edge-tts": "^1.2.10",
+    "nodemailer": "^10.1.0",
+    "qrcode": "^1.5.4",
+    "socket.io": "^4.8.3",
+    "swagger-ui-express": "^5.0.1",
+    "yaml": "2.9.0"
+  },
+  "overrides": {
+    "gaxios": "7.2.0"
+  }
+}

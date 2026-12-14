@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#22262e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Flowra Studio</title>
+  <meta name="description" content="All-in-one automation studio for YouTube Shorts &amp; TikTok creators. Smart rendering, auto-publish, and AI workflows.">
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://app.example.com/dashboard">
+  <meta property="og:title" content="Flowra Studio — Creator Engine">
+  <meta property="og:description" content="All-in-one automation studio for YouTube Shorts &amp; TikTok creators.">
+  <meta property="og:image" content="https://app.example.com/brand/flowra-og.png">
+  <meta property="og:image:secure_url" content="https://app.example.com/brand/flowra-og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Flowra Studio — The Autonomous Creator Engine">
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://app.example.com/dashboard">
+  <meta name="twitter:title" content="Flowra Studio — Creator Engine">
+  <meta name="twitter:description" content="All-in-one automation studio for YouTube Shorts &amp; TikTok creators.">
+  <meta name="twitter:image" content="https://app.example.com/brand/flowra-og.png">
+  <meta name="twitter:image:alt" content="Flowra Studio — The Autonomous Creator Engine">
+  <script src="app-init.js?v=1.0.0"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=2.17.0">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><path d='M6 3.5C4.9 3.5 4 4.4 4 5.5V18.5C4 19.6 4.9 20.5 6 20.5C6.5 20.5 7 20.3 7.4 20L19.2 13C20 12.5 20 11.5 19.2 11L7.4 4C7 3.7 6.5 3.5 6 3.5ZM6 6.5L15.4 12L6 17.5V6.5Z' fill='%233B82F6'/></svg>">
+</head>
+<body>
+  <div id="app">
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+    <aside class="sidebar" id="appSidebar">
+      <div class="sidebar-logo">
+        <svg class="logo-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0">
+          <path d="M6 3.5C4.9 3.5 4 4.4 4 5.5V18.5C4 19.6 4.9 20.5 6 20.5C6.5 20.5 7 20.3 7.4 20L19.2 13C20 12.5 20 11.5 19.2 11L7.4 4C7 3.7 6.5 3.5 6 3.5ZM6 6.5L15.4 12L6 17.5V6.5Z" fill="url(#flowra-logo-grad)"/>
+          <defs><linearGradient id="flowra-logo-grad" x1="4" y1="3.5" x2="20" y2="20.5"><stop stop-color="#3B82F6"/><stop offset="1" stop-color="#60A5FA"/></linearGradient></defs>
+        </svg>
+        <span class="logo-text" style="font-weight:700;font-size:18px;color:#fff;letter-spacing:-.3px">Flowra</span>
+      </div>
+      <nav class="nav" aria-label="Navigasi utama">
+        <div class="nav-section" id="navSectionMenu">Menu</div>
+        <a href="dashboard" data-spa class="nav-item" data-route="dashboard"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-7 9 7v9H3v-9Z"></path><path d="M9 20v-6h6v6"></path></svg></span><span>Beranda</span></a>
+        <a href="tasks" data-spa class="nav-item" data-route="tasks"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path></svg></span><span>Daftar Tugas</span></a>
+        <a href="assets" data-spa class="nav-item" data-route="assets"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 2h9v10a2 2 0 0 1-2 2H3V6Z"></path><path d="M3 6V4h6l2 2"></path></svg></span><span>Aset</span></a>
+        <a href="metadata" data-spa class="nav-item" data-route="metadata"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z"></path><path d="M8 9h8M8 13h5"></path></svg></span><span>Metadata</span></a>
+        <a href="comments" data-spa class="nav-item" data-route="comments"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></span><span>Komentar</span></a>
+        <a href="schedule" data-spa class="nav-item" data-route="schedule" id="navSchedule"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M8 3v4M16 3v4M4 10h16M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"></path></svg></span><span>Jadwal</span></a>
+        <a href="studio" data-spa class="nav-item" data-route="studio"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l10-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="16" cy="16" r="3"></circle></svg></span><span>Lyrics Video</span></a>
+        <a href="optimizer" data-spa class="nav-item" data-route="optimizer"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></span><span>Video Optimizer</span></a>
+        <div class="nav-section" id="navSectionAccount">Akun</div>
+        <a href="settings" data-spa class="nav-item" data-route="settings"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"></path><circle cx="12" cy="12" r="3"></circle></svg></span><span>Pengaturan</span></a>
+        <a href="billing" data-spa class="nav-item" data-route="billing"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 10h18M7 15h3"></path></svg></span><span>Billing</span></a>
+        <a href="apikeys" data-spa class="nav-item" data-route="apikeys" id="navApiKeys"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"></circle><path d="m11 12 9-9M15 8l3 3M17 6l2 2"></path></svg></span><span>API Keys</span></a>
+        <div class="nav-section" id="adminSeparator" style="display:none">Admin</div>
+        <a href="users" data-spa class="nav-item" data-route="users" id="navUsers" style="display:none"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1M9.5 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM19 8v6M22 11h-6"></path></svg></span><span>Atur Pengguna</span></a>
+        <a href="logs" data-spa class="nav-item" data-route="logs" id="navLogs" style="display:none"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg></span><span>Log Sistem</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-quota" id="sidebarQuota" style="display:none">
+          <div class="squota-row"><div class="squota-head"><span class="squota-name" data-i18n="Upload / Hari">Upload / Hari</span><span class="squota-val" id="sq-upload-val">-</span></div><div class="squota-track"><div class="squota-fill" id="sq-upload-fill"></div></div></div>
+          <div class="squota-reset" id="sq-reset"></div>
+        </div>
+        <div class="connection-status" role="status"><span class="status-dot" id="wsStatus"></span><span id="wsStatusText">Menghubungkan...</span></div>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+      <button id="hamburgerBtn" class="mobile-menu-btn" aria-label="Buka menu" aria-controls="appSidebar" aria-expanded="false"><span aria-hidden="true">☰</span></button>
+        <div class="topbar-title"><h1 id="pageTitle">Dashboard</h1><span class="topbar-subtitle" id="pageSubtitle"></span></div>
+        <div class="topbar-actions">
+          <div class="tb-menu" id="uploadMenu">
+             <button class="btn btn-primary" id="uploadMenuBtn" aria-haspopup="true" aria-expanded="false"><svg class="topbar-btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M8 11l4 4 4-4M5 20h14"></path></svg><span class="topbar-btn-label" data-i18n="Upload">Upload</span></button>
+            <div class="tb-dropdown" id="uploadDropdown" role="menu">
+               <button class="tb-dropdown-item" id="ddImportBtn" role="menuitem"><span class="tb-dd-ico icon-tone-blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M8 11l4 4 4-4M5 20h14"></path></svg></span><span class="tb-dd-body"><span class="tb-dd-title">Import Video</span><span class="tb-dd-sub" id="ddImportSub">Upload dari perangkat</span></span></button>
+                <button class="tb-dropdown-item" id="ddTiktokBtn" role="menuitem"><span class="tb-dd-ico icon-tone-cyan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18a3 3 0 1 0 3-3V5c1.4 1.6 2.7 2.3 5 2.3"></path></svg></span><span class="tb-dd-body"><span class="tb-dd-title">Import TikTok</span><span class="tb-dd-sub" id="ddTiktokSub">Konversi ke Shorts</span></span></button>
+                <button class="tb-dropdown-item" id="ddLyricsBtn" role="menuitem"><span class="tb-dd-ico icon-tone-violet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l10-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="16" cy="16" r="3"></circle></svg></span><span class="tb-dd-body"><span class="tb-dd-title" id="ddLyricsTitle">Lyrics Video</span><span class="tb-dd-sub" id="ddLyricsSub">Buat video dari audio</span></span></button>
+                <button class="tb-dropdown-item" id="ddOptimizerBtn" role="menuitem"><span class="tb-dd-ico icon-tone-amber"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></span><span class="tb-dd-body"><span class="tb-dd-title">Video Optimizer</span><span class="tb-dd-sub" id="ddOptimizerSub">Bypass TikTok / Shorts re-encode</span></span></button>
+            </div>
+          </div>
+           <button class="btn btn-icon-only icon-btn-tone-blue" id="themeToggleBtn" title="Tema (mode gelap)" aria-label="Ganti tema" data-i18n-title="Tema (mode gelap)" data-i18n-aria="Ganti tema"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.2 15.1A8 8 0 0 1 8.9 4.8 8 8 0 1 0 19.2 15.1Z"></path></svg></button>
+          <div class="tb-menu" id="notifMenu">
+            <button class="btn btn-icon-only icon-btn-tone-amber" id="notifBtn" aria-haspopup="true" aria-expanded="false" title="Notifications" aria-label="Notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 8h18c0-1-3-1-3-8M10 21h4"></path></svg><span class="notif-badge" id="notifBadge" style="display:none"></span></button>
+             <div class="tb-dropdown tb-dropdown-wide" id="notifDropdown"><div class="tb-dropdown-head" id="notifHead">Notifikasi</div><div class="notif-list dash-scroll" id="notifList" aria-live="polite"><div class="empty-state text-sm" style="padding:16px 0">Memuat...</div></div></div>
+          </div>
+          <div class="tb-menu" id="userMenu">
+            <button class="tb-user-btn" id="userMenuBtn" aria-haspopup="true" aria-expanded="false"><span class="tb-user-avatar" id="userAvatar">U</span><span class="tb-user-info"><span class="tb-user-name" id="userMenuName">User</span><span class="tb-user-role" id="userMenuRole">Free</span></span></button>
+            <div class="tb-dropdown tb-dropdown-right" id="userDropdown" role="menu">
+              <div class="tb-user-head"><span class="tb-user-avatar lg" id="userAvatarLg">U</span><div class="tb-user-head-info"><span class="tb-user-name" id="userDropName">User</span><span class="tb-user-email" id="userDropEmail"></span></div></div>
+              <div class="tb-dropdown-divider"></div>
+               <button class="tb-dropdown-item" id="ddLangBtn" role="menuitem"><span class="tb-dd-ico icon-tone-blue"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M4 12h16M12 4a12 12 0 0 1 0 16M12 4a12 12 0 0 0 0 16"></path></svg></span><span class="tb-dd-body"><span class="tb-dd-title"><span id="ddLangPrefix">Bahasa: </span><span id="ddLangLabel">Indonesia</span></span></span></button>
+               <a href="settings" data-spa class="tb-dropdown-item" id="ddSettingsBtn" role="menuitem"><span class="tb-dd-ico icon-tone-violet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"></path><circle cx="12" cy="12" r="3"></circle></svg></span><span class="tb-dd-body"><span class="tb-dd-title" id="ddSettingsLabel">Pengaturan</span></span></a>
+               <button class="tb-dropdown-item danger" id="ddLogoutBtn" role="menuitem"><span class="tb-dd-ico icon-tone-red"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5H5v14h5M14 8l4 4-4 4M18 12H9"></path></svg></span><span class="tb-dd-body"><span class="tb-dd-title" id="ddLogoutLabel">Keluar Sesi</span></span></button>
+            </div>
+          </div>
+        </div>
+      </header>
+      <div class="content" id="view"></div>
+    </main>
+  </div>
+  <nav class="bottom-nav" id="bottomNav" style="display:none" aria-label="Navigasi seluler">
+    <a href="dashboard" data-spa class="bottom-nav-item" id="bn-dashboard"><span class="bn-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-7 9 7v9H3v-9Z"></path><path d="M9 20v-6h6v6"></path></svg></span><span>Beranda</span></a>
+    <a href="tasks" data-spa class="bottom-nav-item" id="bn-tasks"><span class="bn-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path></svg></span><span>Daftar Tugas</span></a>
+    <a href="schedule" data-spa class="bottom-nav-item" id="bn-schedule"><span class="bn-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M8 3v4M16 3v4M4 10h16M8 14h.01M12 14h.01M16 14h.01"></path></svg></span><span>Jadwal</span></a>
+    <a href="assets" data-spa class="bottom-nav-item" id="bn-assets"><span class="bn-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 2h9v10a2 2 0 0 1-2 2H3V6Z"></path><path d="M3 6V4h6l2 2"></path></svg></span><span>Aset</span></a>
+    <a href="comments" data-spa class="bottom-nav-item" id="bn-comments"><span class="bn-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></span><span>Komentar</span></a>
+  </nav>
+  <div id="modalRoot"></div>
+  <div id="toastRoot" aria-live="polite" aria-atomic="true"></div>
+  <script src="https://cdn.socket.io/4.8.3/socket.io.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
+  <script src="components/dashboard.js?v=2.5.1"></script>
+  <script src="components/tasks.js?v=2.9.0"></script>
+  <script src="components/assets.js?v=2.10.0"></script>
+  <script src="components/metadata.js?v=2.4.0"></script>
+  <script src="components/schedule.js?v=2.3.0"></script>
+  <script src="components/settings.js?v=2.8.0"></script>
+  <script src="components/apikeys.js?v=2.5.0"></script>
+  <script src="components/users.js?v=2.6.0"></script>
+  <script src="components/logs.js?v=2.6.0"></script>
+  <script src="components/billing.js?v=2.8.0"></script>
+  <script src="components/studio.js?v=2.6.5"></script>
+  <script src="components/optimizer.js?v=2.4.0"></script>
+  <script src="components/comments.js?v=2.9.0"></script>
+  <script src="app.js?v=2.14.0"></script>
+</body>
+</html>

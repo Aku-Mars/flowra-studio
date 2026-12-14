@@ -1,0 +1,120 @@
+#!/usr/bin/env node
+
+/**
+ * CLI Video Optimizer — Void/Haze Platform Bypass Tool
+ * Usage:
+ *   video-optimizer input.mp4 [options]
+ * Options:
+ *   -p, --preset <preset>   Preset: lightning | platform_bypass (default) | extreme_clarity
+ *   -o, --out <path>        Output file path (default: input_optimized.mp4)
+ *   --fps <number>          Target FPS for extreme_clarity (default: 60)
+ *   -i, --inspect           Inspect video stream, atoms, and exit
+ *   -h, --help              Show help message
+ */
+
+const path = require('path');
+const fs = require('fs');
+
+// Resolve services
+const { inspectVideo, optimizeVideo } = require('../backend/services/video-optimizer');
+
+async function main() {
+  const args = process.argv.slice(2);
+
+  if (args.length === 0 || args.includes('-h') || args.includes('--help')) {
+    console.log(`
+===============================================================
+       ⚡ Void/Haze Video Optimizer CLI — Platform Bypass      
+===============================================================
+Usage:
+  video-optimizer <input.mp4> [options]
+
+Options:
+  -p, --preset <preset>   lightning | platform_bypass (default) | extreme_clarity
+  -o, --out <output.mp4>  Destination path
+  --fps <number>          Target FPS (default: 60, e.g. 60 or 120)
+  -i, --inspect           Only analyze container, atoms, and exit
+  -h, --help              Show this help menu
+
+Presets:
+  lightning        Zero re-encode (<2s), moves 'moov' atom to header (+faststart)
+  platform_bypass  CRF 16, BT.709 color gamut, strict 2s closed GOP, 256k AAC
+  extreme_clarity  60/120 FPS uniform cadence + unsharp edge crisping + CRF 15
+`);
+    process.exit(0);
+  }
+
+  const inputPath = path.resolve(args[0]);
+  if (!fs.existsSync(inputPath)) {
+    console.error(`\x1b[31m[ERROR] File tidak ditemukan: ${inputPath}\x1b[0m`);
+    process.exit(1);
+  }
+
+  const isInspectOnly = args.includes('-i') || args.includes('--inspect');
+
+  let preset = 'platform_bypass';
+  const pIdx = args.findIndex(a => a === '-p' || a === '--preset');
+  if (pIdx !== -1 && args[pIdx + 1]) {
+    preset = args[pIdx + 1];
+  }
+
+  let outputPath = null;
+  const oIdx = args.findIndex(a => a === '-o' || a === '--out');
+  if (oIdx !== -1 && args[oIdx + 1]) {
+    outputPath = path.resolve(args[oIdx + 1]);
+  } else {
+    const ext = path.extname(inputPath);
+    const base = path.basename(inputPath, ext);
+    outputPath = path.join(path.dirname(inputPath), `${base}_opt_${preset}${ext}`);
+  }
+
+  let targetFps = 60;
+  const fIdx = args.findIndex(a => a === '--fps');
+  if (fIdx !== -1 && args[fIdx + 1]) {
+    targetFps = parseInt(args[fIdx + 1], 10) || 60;
+  }
+
+  console.log(`\n\x1b[36m[INSPECT]\x1b[0m Menganalisis container: ${path.basename(inputPath)}...`);
+  const info = await inspectVideo(inputPath);
+
+  console.log(`---------------------------------------------------------------`);
+  console.log(`  File Size    : ${info.file.sizeFormatted} (${info.file.durationFormatted})`);
+  console.log(`  Resolution   : ${info.video.resolution} [${info.video.aspectRatio}] ${info.video.isVertical ? '(Vertical/Shorts)' : '(Landscape)'}`);
+  console.log(`  Codec & Fmt  : ${info.video.codec.toUpperCase()} (${info.video.pixFmt})`);
+  console.log(`  Frame Rate   : ${info.video.fps} FPS`);
+  console.log(`  Color Matrix : Primaries: ${info.video.colorPrimaries} | Space: ${info.video.colorSpace} | Trc: ${info.video.colorTrc}`);
+  console.log(`  BT.709 Ready : ${info.video.isBT709 ? '\x1b[32mYES\x1b[0m' : '\x1b[33mNO (Prone to social media washed-out colors)\x1b[0m'}`);
+  console.log(`  Faststart    : ${info.container.hasFaststart ? '\x1b[32mYES (moov at head)\x1b[0m' : '\x1b[31mNO (mdat precedes moov - re-encode penalty)\x1b[0m'}`);
+  console.log(`  Bypass Score : \x1b[35m${info.audit.bypassScore} / 100\x1b[0m`);
+  console.log(`  Recommended  : \x1b[32m${info.audit.recommendedPreset}\x1b[0m`);
+  console.log(`---------------------------------------------------------------`);
+
+  if (isInspectOnly) {
+    process.exit(0);
+  }
+
+  console.log(`\n\x1b[32m[PROCESS]\x1b[0m Menjalankan Preset: \x1b[1m${preset}\x1b[0m -> ${path.basename(outputPath)}`);
+
+  const result = await optimizeVideo({
+    inputPath,
+    outputPath,
+    preset,
+    targetFps,
+    onProgress: (p) => {
+      process.stdout.write(`\r\x1b[33m[PROGRESS]\x1b[0m ${p.message || ''}      `);
+    }
+  });
+
+  console.log(`\n\n\x1b[32m[SUCCESS]\x1b[0m Optimasi selesai!`);
+  console.log(`  Output: ${result.outputPath}`);
+  if (result.after) {
+    console.log(`  Faststart: ${result.after.container.hasFaststart ? '✅ Active' : '❌ Inactive'}`);
+    console.log(`  BT.709   : ${result.after.video.isBT709 ? '✅ Compliant' : '❌ Non-compliant'}`);
+    console.log(`  Score    : ${result.after.audit.bypassScore} / 100 (Up from ${result.before.audit.bypassScore})`);
+  }
+}
+
+main().catch(err => {
+  console.error(`\n\x1b[31m[ERROR]\x1b[0m ${err.message}`);
+  process.exit(1);
+});

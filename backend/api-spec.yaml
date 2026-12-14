@@ -1,0 +1,421 @@
+openapi: "3.0.3"
+info:
+  title: Flowra Studio API
+  description: API untuk mengelola upload YouTube, render FFmpeg, dan konversi TikTok → Shorts
+  version: "2.2.6"
+  contact:
+    name: Flowra Studio
+
+servers:
+  - url: /flowra
+    description: Production Server (Proxy)
+  - url: /
+    description: Local Server (Relative)
+
+security:
+  - SessionAuth: []
+  - ApiKeyAuth: []
+
+components:
+  securitySchemes:
+    SessionAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: Session UUID
+      description: Session token dari POST /api/auth/login.
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-Key
+      description: API key format sk_live_xxxxxxxxxxxx
+
+  schemas:
+    Task:
+      type: object
+      properties:
+        id: { type: integer }
+        source_path: { type: string }
+        status: { type: string, enum: [pending, queued, uploading, rendering, rendered, completed, failed] }
+        channel_id: { type: integer, nullable: true }
+        mode: { type: string, enum: [direct, render] }
+        metadata_title: { type: string, nullable: true }
+        metadata_description: { type: string, nullable: true }
+        metadata_tags: { type: string, nullable: true }
+        privacy: { type: string, enum: [public, unlisted, private] }
+        youtube_video_id: { type: string, nullable: true }
+        error: { type: string, nullable: true }
+        created_at: { type: integer }
+        updated_at: { type: integer }
+
+    Channel:
+      type: object
+      properties:
+        id: { type: integer }
+        channel_id: { type: string }
+        title: { type: string }
+        thumbnail: { type: string, nullable: true }
+
+    ApiKey:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        key: { type: string }
+        scopes: { type: string }
+        last_used: { type: integer, nullable: true }
+        created_at: { type: integer }
+        is_active: { type: integer }
+
+    Webhook:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        url: { type: string }
+        events: { type: string }
+        is_active: { type: integer }
+        last_status: { type: integer, nullable: true }
+        created_at: { type: integer }
+
+    SuccessResponse:
+      type: object
+      properties:
+        success: { type: boolean, enum: [true] }
+        data: { type: object }
+        meta:
+          type: object
+          properties:
+            timestamp: { type: string }
+            version: { type: string }
+
+    ErrorResponse:
+      type: object
+      properties:
+        success: { type: boolean, enum: [false] }
+        error:
+          type: object
+          properties:
+            code: { type: string }
+            message: { type: string }
+
+    ScheduleRequest:
+      type: object
+      required: [batch_id, startDate, uploadTime, intervalType, intervalValue]
+      properties:
+        batch_id: { type: string }
+        startDate: { type: string, format: date }
+        uploadTime: { type: string, example: "09:00" }
+        intervalType: { type: string }
+        intervalValue: { type: integer }
+        slots: { type: array, items: { type: string } }
+        skipWeekend: { type: boolean }
+        skipDates: { type: array, items: { type: string, format: date } }
+
+paths:
+  /api/tasks:
+    get:
+      summary: Daftar task
+      parameters:
+        - in: query
+          name: status
+          schema: { type: string }
+          description: Filter by status
+        - in: query
+          name: batch_id
+          schema: { type: string }
+          description: Filter by batch ID
+      responses:
+        "200":
+          description: Daftar task
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Task"
+
+  /api/tasks/import-url:
+    post:
+      summary: Import video dari URL (tanpa upload file)
+      security: [{ ApiKeyAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [url]
+              properties:
+                url: { type: string, description: URL file video }
+                channel_id: { type: integer, nullable: true }
+                mode: { type: string, enum: [direct, render], default: direct }
+                metadata:
+                  type: object
+                  properties:
+                    title: { type: string }
+                    description: { type: string }
+                    tags: { type: string }
+                privacy: { type: string, enum: [public, unlisted, private] }
+      responses:
+        "200": { description: "Task created" }
+
+  /api/tasks/{id}/start:
+    post:
+      summary: Mulai proses task
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        "200": { description: "Task started" }
+
+  /api/tasks/stats/summary:
+    get:
+      summary: Statistik dashboard
+      responses:
+        "200": { description: "Statistik" }
+
+  /api/shorts/create:
+    post:
+      summary: Konversi TikTok → YouTube Shorts
+      security: [{ ApiKeyAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [url]
+              properties:
+                url: { type: string, description: "URL TikTok" }
+                channel_id: { type: integer, nullable: true }
+                privacy: { type: string }
+                hook_mode: { type: string, enum: [none, auto, manual] }
+                hook_text: { type: string }
+                language: { type: string }
+                metadata_title: { type: string }
+                metadata_description: { type: string }
+                metadata_tags: { type: string }
+      responses:
+        "200": { description: "Shorts created" }
+
+  /api/shorts/preview:
+    post:
+      summary: Preview metadata TikTok
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [url]
+              properties:
+                url: { type: string }
+                language: { type: string }
+      responses:
+        "200": { description: "Metadata preview" }
+
+  /api/apikeys:
+    get:
+      summary: Daftar API keys
+      responses:
+        "200":
+          description: Daftar API keys
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ApiKey"
+    post:
+      summary: Generate API key baru
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name]
+              properties:
+                name: { type: string }
+                scopes: { type: string, default: all }
+      responses:
+        "200": { description: "API key baru" }
+
+  /api/apikeys/{id}:
+    delete:
+      summary: Revoke API key
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        "200": { description: "Revoked" }
+
+  /api/webhooks:
+    get:
+      summary: Daftar webhooks
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Webhook"
+    post:
+      summary: Tambah webhook
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, url, events]
+              properties:
+                name: { type: string }
+                url: { type: string }
+                events: { type: string, description: 'JSON array: ["task.completed","task.failed"]' }
+      responses:
+        "200": { description: "Webhook created" }
+
+  /api/webhooks/{id}:
+    put:
+      summary: Edit webhook
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        "200": { description: "Updated" }
+    delete:
+      summary: Hapus webhook
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        "200": { description: "Deleted" }
+
+  /api/webhooks/{id}/test:
+    post:
+      summary: Kirim test event
+      responses:
+        "200": { description: "Test sent" }
+
+  /api/webhooks/{id}/logs:
+    get:
+      summary: Log pengiriman webhook
+      responses:
+        "200": { description: "Logs" }
+
+  /api/assets/audio:
+    get:
+      summary: Daftar file audio
+      security: [{ ApiKeyAuth: [] }]
+      responses:
+        "200": { description: "Audio files" }
+
+  /api/assets/{type}/bulk-delete:
+    post:
+      summary: Hapus beberapa aset
+      parameters:
+        - in: path
+          name: type
+          required: true
+          schema: { type: string, enum: [videos, rendered, intros, outros, watermarks, shorts, audio] }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [names]
+              properties:
+                names: { type: array, minItems: 1, items: { type: string } }
+      responses:
+        "200": { description: "Assets deleted" }
+
+  /api/channels:
+    get:
+      summary: Daftar channel YouTube
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Channel"
+
+  /api/channels/oauth/start:
+    get:
+      summary: Mulai OAuth YouTube
+      responses:
+        "200": { description: "Google authorization URL" }
+
+  /api/channels/oauth/callback:
+    get:
+      summary: Callback OAuth YouTube
+      parameters:
+        - in: query
+          name: code
+          schema: { type: string }
+        - in: query
+          name: state
+          schema: { type: string }
+      responses:
+        "200": { description: "OAuth result HTML" }
+
+  /api/channels/{id}/youtube/videos:
+    get:
+      summary: Membaca video upload channel YouTube
+      responses:
+        "200": { description: "Upload playlist items" }
+
+  /api/channels/{id}/youtube/comments:
+    get:
+      summary: Membaca comment threads channel YouTube
+      responses:
+        "200": { description: "Comment threads" }
+
+  /api/schedule/preview:
+    post:
+      summary: Preview jadwal batch
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ScheduleRequest" }
+      responses:
+        "200": { description: "Schedule preview" }
+
+  /api/schedule/apply:
+    post:
+      summary: Terapkan jadwal batch
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ScheduleRequest" }
+      responses:
+        "200": { description: "Schedule applied" }
+
+  /api/health:
+    get:
+      summary: Health check
+      security: []
+      responses:
+        "200":
+          description: Server sehat
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok: { type: boolean }
+                  time: { type: string }

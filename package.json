@@ -1,0 +1,16 @@
+{
+  "name": "flowra-studio",
+  "version": "2.2.6",
+  "description": "Flowra Studio Stable Release 2.2.6",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "test": "npm --prefix backend test",
+    "test:e2e": "npm --prefix backend run test:e2e"
+  },
+  "dependencies": {
+    "@heyputer/puter.js": "^2.5.4",
+    "node-edge-tts": "^1.2.10",
+    "puppeteer": "^25.3.0"
+  }
+}

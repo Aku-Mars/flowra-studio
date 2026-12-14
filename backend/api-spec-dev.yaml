@@ -1,0 +1,429 @@
+openapi: "3.0.3"
+info:
+  title: Flowra Studio Developer API (Full Specs)
+  description: Dokumentasi API Internal & Pengembang Lengkap Flowra Studio. Mencakup modul Autentikasi, Manajemen Pengguna (Multi-Tenant), Pustaka File (Assets), Penjadwalan, Pengaturan, dan Kunci API.
+  version: "2.2.6"
+  contact:
+    name: Flowra Studio Dev Team
+
+servers:
+  - url: /flowra
+    description: Production Server (Proxy)
+  - url: /
+    description: Local Server (Relative)
+
+security:
+  - SessionAuth: []
+  - ApiKeyAuth: []
+
+components:
+  securitySchemes:
+    SessionAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: Session UUID
+      description: "Sesi pengguna didapat dari POST /api/auth/login. Kirim sebagai header Authorization: Bearer <session_token>."
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-Key
+      description: Kunci API untuk integrasi sistem luar.
+
+  schemas:
+    User:
+      type: object
+      properties:
+        id: { type: integer }
+        username: { type: string }
+        email: { type: string, nullable: true }
+        role: { type: string, enum: [admin, user] }
+        is_active: { type: integer }
+        daily_limit: { type: integer }
+        created_at: { type: integer }
+        last_login: { type: integer, nullable: true }
+
+    Session:
+      type: object
+      properties:
+        token: { type: string }
+        user:
+          $ref: "#/components/schemas/User"
+
+    Task:
+      type: object
+      properties:
+        id: { type: integer }
+        kind: { type: string }
+        source_path: { type: string }
+        rendered_path: { type: string, nullable: true }
+        status: { type: string }
+        progress: { type: integer }
+        channel_id: { type: integer, nullable: true }
+        mode: { type: string }
+        metadata_title: { type: string, nullable: true }
+        metadata_description: { type: string, nullable: true }
+        metadata_tags: { type: string, nullable: true }
+        category_id: { type: string, nullable: true }
+        privacy: { type: string }
+        youtube_video_id: { type: string, nullable: true }
+        error: { type: string, nullable: true }
+        created_at: { type: integer }
+        updated_at: { type: integer }
+
+    Channel:
+      type: object
+      properties:
+        id: { type: integer }
+        channel_id: { type: string }
+        title: { type: string }
+        thumbnail: { type: string, nullable: true }
+
+    Template:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        title: { type: string }
+        description: { type: string }
+        tags: { type: string }
+        category_id: { type: string }
+        created_at: { type: integer }
+
+    ScheduleRequest:
+      type: object
+      required: [batch_id, startDate, uploadTime, intervalType, intervalValue]
+      properties:
+        batch_id: { type: string }
+        startDate: { type: string, format: date }
+        uploadTime: { type: string, example: "09:00" }
+        intervalType: { type: string }
+        intervalValue: { type: integer }
+        slots: { type: array, items: { type: string } }
+        skipWeekend: { type: boolean }
+        skipDates: { type: array, items: { type: string, format: date } }
+
+paths:
+  /api/auth/register:
+    post:
+      summary: Pendaftaran pengguna baru
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username, password]
+              properties:
+                username: { type: string }
+                email: { type: string }
+                password: { type: string }
+      responses:
+        "200":
+          description: Akun berhasil dibuat
+
+  /api/auth/login:
+    post:
+      summary: Login pengguna ke sistem
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username, password]
+              properties:
+                username: { type: string }
+                password: { type: string }
+      responses:
+        "200":
+          description: Login berhasil, menghasilkan session token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Session"
+
+  /api/auth/logout:
+    post:
+      summary: Logout dari sistem (menghapus sesi aktif)
+      responses:
+        "200":
+          description: Sesi dihapus
+
+  /api/auth/me:
+    get:
+      summary: Mendapatkan data profil user aktif yang sedang login
+      responses:
+        "200":
+          description: Data user profile
+
+  /api/auth/me/password:
+    put:
+      summary: Mengganti password user aktif
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [oldPassword, newPassword]
+              properties:
+                oldPassword: { type: string }
+                newPassword: { type: string }
+      responses:
+        "200":
+          description: Password berhasil diganti
+
+  /api/users:
+    get:
+      summary: "[Admin] Daftar semua pengguna terdaftar"
+      responses:
+        "200":
+          description: Daftar pengguna
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/User"
+    post:
+      summary: "[Admin] Membuat pengguna baru"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username, password]
+              properties:
+                username: { type: string }
+                email: { type: string }
+                password: { type: string }
+                role: { type: string, enum: [admin, user], default: user }
+                daily_limit: { type: integer, default: 5 }
+      responses:
+        "200":
+          description: User dibuat
+
+  /api/users/{id}:
+    put:
+      summary: "[Admin] Mengupdate data pengguna"
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username: { type: string }
+                email: { type: string }
+                role: { type: string }
+                is_active: { type: integer }
+                daily_limit: { type: integer }
+      responses:
+        "200":
+          description: User diperbarui
+    delete:
+      summary: "[Admin] Menghapus pengguna"
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: User dihapus
+
+  /api/users/{id}/password:
+    put:
+      summary: "[Admin] Reset password pengguna lain"
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [password]
+              properties:
+                password: { type: string }
+      responses:
+        "200":
+          description: Password direset
+
+  /api/tasks:
+    get:
+      summary: Daftar Tugas Antrean (terisolasi per user)
+      parameters:
+        - in: query
+          name: status
+          schema: { type: string }
+        - in: query
+          name: batch_id
+          schema: { type: string }
+      responses:
+        "200":
+          description: Daftar tugas
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Task" }
+
+  /api/channels:
+    get:
+      summary: Daftar channel milik pengguna
+      responses:
+        "200":
+          description: Array channel
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Channel" }
+
+  /api/channels/oauth/start:
+    get:
+      summary: Mulai OAuth YouTube
+      responses:
+        "200": { description: URL otorisasi Google }
+
+  /api/channels/oauth/callback:
+    get:
+      summary: Callback OAuth YouTube
+      parameters:
+        - in: query
+          name: code
+          schema: { type: string }
+        - in: query
+          name: state
+          schema: { type: string }
+      responses:
+        "200": { description: Hasil OAuth berupa HTML }
+
+  /api/channels/{id}/youtube/videos:
+    get:
+      summary: Membaca video upload channel YouTube
+      responses:
+        "200": { description: Daftar video upload }
+
+  /api/channels/{id}/youtube/comments:
+    get:
+      summary: Membaca comment threads channel YouTube
+      responses:
+        "200": { description: Daftar comment threads }
+
+  /api/assets/{type}/bulk-delete:
+    post:
+      summary: Menghapus beberapa aset
+      parameters:
+        - in: path
+          name: type
+          required: true
+          schema: { type: string, enum: [videos, rendered, intros, outros, watermarks, shorts, audio] }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [names]
+              properties:
+                names: { type: array, minItems: 1, items: { type: string } }
+      responses:
+        "200": { description: Jumlah aset yang dihapus }
+
+  /api/schedule/preview:
+    post:
+      summary: Preview jadwal batch
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ScheduleRequest" }
+      responses:
+        "200": { description: Objek dengan field schedule }
+
+  /api/schedule/apply:
+    post:
+      summary: Terapkan jadwal batch
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ScheduleRequest" }
+      responses:
+        "200": { description: Hasil penerapan jadwal }
+
+  /api/apikeys:
+    get:
+      summary: Daftar Kunci API (terisolasi per user)
+      responses:
+        "200":
+          description: Daftar API Key
+    post:
+      summary: Membuat Kunci API baru
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name]
+              properties:
+                name: { type: string }
+                scopes: { type: string, default: "all" }
+      responses:
+        "200":
+          description: API key dibuat
+
+  /api/webhooks:
+    get:
+      summary: Daftar webhook aktif
+      responses:
+        "200":
+          description: Daftar webhook
+    post:
+      summary: Menambahkan webhook baru
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, url, events]
+              properties:
+                name: { type: string }
+                url: { type: string }
+                events: { type: string }
+      responses:
+        "200":
+          description: Webhook dibuat
+
+  /api/settings:
+    get:
+      summary: Mendapatkan pengaturan konfigurasi sistem
+      responses:
+        "200":
+          description: Data pengaturan
+    put:
+      summary: Memperbarui pengaturan konfigurasi
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "200":
+          description: Pengaturan diperbarui

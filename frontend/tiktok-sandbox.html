@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flowra - TikTok Sandbox Test</title>
+  <meta name="description" content="Flowra Studio TikTok Sandbox &amp; Testing Environment.">
+  <link rel="icon" href="/favicon.ico?v=32" sizes="any">
+  <link rel="shortcut icon" href="/favicon.ico?v=32">
+  <meta property="og:title" content="Flowra TikTok Sandbox">
+  <meta property="og:description" content="Flowra Studio TikTok Sandbox &amp; Testing Environment.">
+  <link rel="stylesheet" href="style.css?v=2.10.3">
+</head>
+<body class="sandbox-page">
+  <main class="sandbox-shell">
+    <div class="sandbox-brand"><span class="sandbox-mark">&#9654;</span><strong>Flowra</strong><span>TikTok Sandbox</span></div>
+    <section class="sandbox-card">
+      <div class="sandbox-kicker">ISOLATED DEVELOPER TEST</div>
+      <h1>TikTok Login Kit</h1>
+      <p class="sandbox-copy">Uji OAuth TikTok sandbox tanpa menyentuh workflow Shorts atau data production Flowra.</p>
+      <div class="sandbox-status" id="sandboxStatus">Checking sandbox configuration...</div>
+      <div class="sandbox-form" id="loginForm">
+        <label for="username">Flowra username</label><input id="username" autocomplete="username" placeholder="Username">
+        <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Password">
+        <button class="btn btn-primary" id="loginButton" type="button">Login to Flowra</button>
+      </div>
+      <div class="sandbox-session" id="sessionPanel" hidden>
+        <div class="sandbox-user" id="sessionUser"></div>
+        <button class="btn btn-primary" id="startButton" type="button">Start TikTok Sandbox OAuth</button>
+        <button class="btn" id="logoutButton" type="button">Clear session</button>
+      </div>
+      <p class="sandbox-message" id="sandboxMessage" role="status"></p>
+      <a class="sandbox-back" href="/">Back to Flowra</a>
+    </section>
+  </main>
+  <script src="tiktok-sandbox.js?v=1" defer></script>
+</body>
+</html>
